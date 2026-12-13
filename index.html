@@ -1,0 +1,1254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>单词实验室 · 大学生成长实验室</title>
+<meta name="description" content="单词实验室：小学、中学、四级、六级、考研、雅思、托福、GRE 分类词书，闪卡背词、听音、拼写、四选一、错词本与每日打卡。">
+<style>
+:root{
+  --ink:#0b1730; --ink2:#10203f; --panel:#14294f; --line:rgba(227,185,89,.28);
+  --paper:#f7eed6; --paper2:#efe0bd; --paper-ink:#26334d; --paper-mut:#7a6a45;
+  --gold:#e3b959; --gold2:#c99a3c; --cream:#f3e9d2; --mut:#a9b6d3;
+  --good:#3f9e6e; --bad:#c9503f; --radius:18px;
+  --serif:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(1100px 520px at 85% -120px,rgba(227,185,89,.16),transparent 60%),
+  radial-gradient(900px 600px at -10% 30%,rgba(38,76,140,.5),transparent 60%),
+  linear-gradient(180deg,#0d1c3a,#0a152c 55%,#081122);
+  color:var(--cream);font-family:var(--sans);min-height:100vh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px}
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:40;background:rgba(10,21,44,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hbar{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-height:44px}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#1b3560,#0e2145);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.brand small{display:block;font-size:11px;letter-spacing:.32em;color:var(--gold)}
+.brand b{font-family:var(--serif);font-size:21px;letter-spacing:.14em;color:var(--cream)}
+.hsp{flex:1}
+.hbtn{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(227,185,89,.08);color:var(--cream);font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.hbtn:hover{background:rgba(227,185,89,.18)}
+.hbtn.solid{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#2a1e05;border-color:transparent;font-weight:700}
+.userchip{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+.avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(145deg,var(--gold),var(--gold2));color:#2a1e05;font-weight:800;display:grid;place-items:center;font-size:14px}
+/* ---------- hero / record book ---------- */
+.hero{margin-top:22px;background:linear-gradient(160deg,var(--paper),var(--paper2));color:var(--paper-ink);border-radius:22px;padding:26px 28px 24px 44px;position:relative;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.hero::before{content:"";position:absolute;left:26px;top:0;bottom:0;width:2px;background:rgba(201,154,60,.55)}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 31px,rgba(38,51,77,.07) 31px 32px);pointer-events:none}
+.holes{position:absolute;left:8px;top:18px;bottom:18px;width:12px;background:radial-gradient(circle at 6px 6px,#0d1c3a 5px,rgba(0,0,0,.18) 6px,transparent 7px);background-size:12px 44px;background-repeat:repeat-y}
+.hero>*{position:relative;z-index:1}
+.kicker{font-size:12px;letter-spacing:.34em;color:var(--paper-mut)}
+.hero h1{font-family:var(--serif);font-size:clamp(28px,5vw,42px);margin:8px 0 6px;letter-spacing:.06em}
+.hero p{margin:0;color:#5b4d2e;font-size:15px;line-height:1.7;max-width:640px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;align-items:stretch}
+.stat{background:rgba(255,252,240,.65);border:1px solid rgba(122,106,69,.35);border-radius:14px;padding:12px 16px;min-width:118px}
+.stat b{font-family:var(--serif);font-size:26px;display:block;line-height:1.1}
+.stat span{font-size:12px;color:var(--paper-mut);letter-spacing:.12em}
+.progress{flex:1 1 220px;background:rgba(255,252,240,.65);border:1px solid rgba(122,106,69,.35);border-radius:14px;padding:12px 16px}
+.progress .row{display:flex;justify-content:space-between;font-size:13px;color:#5b4d2e}
+.bar{height:10px;border-radius:99px;background:rgba(38,51,77,.15);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:99px;transition:width .5s ease}
+.stamp{align-self:center;width:96px;height:96px;border-radius:50%;border:3px double var(--bad);color:var(--bad);background:transparent;font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.18em;transform:rotate(-9deg);transition:.2s;flex:none}
+.stamp:hover{background:rgba(201,80,63,.08)}
+.stamp.done{background:rgba(201,80,63,.12);cursor:default}
+.stamp small{display:block;font-size:11px;letter-spacing:.1em;font-weight:400;margin-top:2px}
+/* ---------- tabs & search ---------- */
+.cats{display:flex;gap:9px;flex-wrap:wrap;margin:26px 0 0}
+.cat{min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(20,41,79,.7);color:var(--cream);font-size:15px}
+.cat small{color:var(--mut);margin-left:5px;font-size:12px}
+.cat.on{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#2a1e05;font-weight:700;border-color:transparent}
+.cat.on small{color:#6b5316}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0;align-items:center}
+.modes{display:flex;gap:6px;flex-wrap:wrap;background:rgba(16,32,63,.8);border:1px solid var(--line);border-radius:999px;padding:5px}
+.mode{min-height:40px;padding:8px 16px;border:0;border-radius:999px;background:transparent;color:var(--mut);font-size:14.5px}
+.mode.on{background:var(--paper);color:var(--paper-ink);font-weight:700}
+.mode .n{color:var(--gold2);font-weight:700}
+.search{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:rgba(16,32,63,.8);border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:50px}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--cream);font-size:15px;min-height:44px;min-width:0}
+.search input::placeholder{color:#7787ab}
+/* ---------- panels ---------- */
+.panel{margin-top:18px;background:linear-gradient(165deg,var(--paper),var(--paper2));color:var(--paper-ink);border-radius:22px;padding:26px 28px 26px 44px;position:relative;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,.4)}
+.panel::before{content:"";position:absolute;left:26px;top:0;bottom:0;width:2px;background:rgba(201,154,60,.55)}
+.panel::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 31px,rgba(38,51,77,.06) 31px 32px);pointer-events:none}
+.panel>*{position:relative;z-index:1}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.phead h2{font-family:var(--serif);margin:0;font-size:22px;letter-spacing:.08em}
+.phead .pos{color:var(--paper-mut);font-size:13.5px}
+.word{font-family:Georgia,"Times New Roman",serif;font-size:clamp(42px,8vw,64px);line-height:1.08;margin:18px 0 2px;word-break:break-word}
+.phon{color:#8a6d2f;font-size:18px;font-family:Georgia,serif}
+.mean{font-size:21px;margin:14px 0 4px;font-weight:600}
+.ex{font-family:Georgia,serif;font-size:17.5px;color:#4a3f24;line-height:1.65;margin:8px 0 0}
+.ex b{color:#9a741f}
+.flip{min-height:250px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;border-radius:14px}
+.flip .hint{color:var(--paper-mut);font-size:13px;margin-top:18px;letter-spacing:.14em}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{min-height:48px;padding:11px 22px;border-radius:999px;border:1px solid rgba(122,106,69,.5);background:rgba(255,252,240,.7);color:var(--paper-ink);font-size:15.5px;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:#fffaf0}
+.btn.gold{background:linear-gradient(180deg,var(--gold),var(--gold2));border-color:transparent;color:#2a1e05;font-weight:700}
+.btn.good{background:var(--good);border-color:transparent;color:#fff;font-weight:700}
+.btn.bad{background:var(--bad);border-color:transparent;color:#fff;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+.speak{width:48px;height:48px;border-radius:50%;border:1px solid rgba(122,106,69,.5);background:rgba(255,252,240,.8);display:inline-grid;place-items:center;vertical-align:middle;margin-left:10px}
+.speak:hover{background:#fffaf0}
+.speak svg{width:22px;height:22px;fill:#8a6d2f}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.opt{min-height:58px;text-align:left;padding:14px 18px;border-radius:14px;border:1.5px solid rgba(122,106,69,.45);background:rgba(255,252,240,.65);color:var(--paper-ink);font-size:16.5px;line-height:1.45}
+.opt:hover{border-color:var(--gold2)}
+.opt.right{background:#dff0e4;border-color:var(--good);color:#14532d}
+.opt.wrong{background:#f7ded9;border-color:var(--bad);color:#7c2417}
+.opt:disabled{cursor:default;opacity:.92}
+.feedback{margin-top:16px;font-size:16px;min-height:24px;line-height:1.6}
+.feedback.ok{color:#1d6b44}.feedback.no{color:#a83a2a}
+.spellin{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.spellin input{flex:1 1 220px;min-height:54px;border-radius:14px;border:1.5px solid rgba(122,106,69,.55);background:#fffdf4;padding:0 18px;font-size:20px;font-family:Georgia,serif;color:var(--paper-ink);outline:0}
+.spellin input:focus{border-color:var(--gold2)}
+.letters{font-family:Georgia,serif;font-size:22px;letter-spacing:.35em;color:#8a6d2f;margin-top:12px}
+/* word list */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px;margin-top:18px}
+.wcard{text-align:left;background:rgba(255,252,240,.65);border:1px solid rgba(122,106,69,.35);border-radius:14px;padding:14px 16px;color:var(--paper-ink);min-height:96px}
+.wcard:hover{border-color:var(--gold2);background:#fffaf0}
+.wcard .w{font-family:Georgia,serif;font-size:21px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.wcard .p{color:#8a6d2f;font-size:13.5px;font-family:Georgia,serif;margin:2px 0}
+.wcard .m{font-size:14.5px;color:#4a3f24;line-height:1.5}
+.wcard .tag{font-size:11px;background:rgba(201,154,60,.22);color:#7a5c14;border-radius:99px;padding:2px 9px;flex:none}
+.wcard .tag.known{background:#dff0e4;color:#14532d}
+.wcard .tag.wrong{background:#f7ded9;color:#7c2417}
+.empty{text-align:center;color:var(--paper-mut);padding:44px 10px;font-size:16px;line-height:1.8}
+.score{font-family:var(--serif);font-size:15px;color:#5b4d2e}
+footer{margin-top:40px;text-align:center;color:#7787ab;font-size:13px;line-height:2}
+footer a{color:var(--gold);text-decoration:none}
+/* ---------- modal ---------- */
+.mask{position:fixed;inset:0;background:rgba(5,10,24,.72);z-index:60;display:none;place-items:center;padding:16px}
+.mask.open{display:grid}
+.modal{width:min(430px,100%);background:linear-gradient(165deg,var(--paper),var(--paper2));color:var(--paper-ink);border-radius:20px;padding:28px;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.55);max-height:92vh;overflow:auto}
+.modal h3{font-family:var(--serif);margin:0 0 4px;font-size:23px;letter-spacing:.08em}
+.modal .sub{color:var(--paper-mut);font-size:13.5px;line-height:1.7;margin:0 0 16px}
+.modal label{display:block;font-size:13px;color:#5b4d2e;margin:14px 0 6px;letter-spacing:.1em}
+.modal input{width:100%;min-height:50px;border-radius:12px;border:1.5px solid rgba(122,106,69,.5);background:#fffdf4;padding:0 15px;font-size:16px;color:var(--paper-ink);outline:0}
+.modal input:focus{border-color:var(--gold2)}
+.modal .btn{width:100%;justify-content:center;margin-top:16px}
+.modal .linkbtn{background:none;border:0;color:#8a6d2f;font-size:14px;min-height:44px;padding:8px 4px;text-decoration:underline}
+.modal .links{display:flex;justify-content:space-between;flex-wrap:wrap;margin-top:6px}
+.msg{margin-top:14px;font-size:14.5px;line-height:1.65;border-radius:12px;padding:11px 14px;display:none}
+.msg.show{display:block}
+.msg.ok{background:#dff0e4;color:#14532d}
+.msg.err{background:#f7ded9;color:#7c2417}
+.x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(38,51,77,.08);font-size:19px;color:var(--paper-ink)}
+.toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(20px);background:#16294e;color:var(--cream);border:1px solid var(--line);padding:13px 22px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:.3s;z-index:80;max-width:92vw;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media(max-width:640px){
+  .hero,.panel{padding:22px 18px 22px 34px}
+  .hero::before,.panel::before{left:19px}
+  .opts{grid-template-columns:1fr}
+  .stamp{width:84px;height:84px;font-size:16px}
+  .brand b{font-size:19px}
+  .modes{width:100%}
+  .mode{flex:1;padding:8px 6px;font-size:13.5px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hbar">
+    <a class="brand" href="https://dxsczsys.com/">
+      <span class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e3b959" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5h4"/><path d="M11 2.5v5.2L5.4 18a2 2 0 0 0 1.8 3h9.6a2 2 0 0 0 1.8-3L13 7.7V2.5"/><path d="M7.5 14.5h9"/></svg></span>
+      <span><small>大学生成长实验室</small><b>单词实验室</b></span>
+    </a>
+    <span class="hsp"></span>
+    <a class="hbtn" href="https://dxsczsys.com/">← 回主站</a>
+    <span id="authArea"><button class="hbtn solid" id="loginBtn" type="button">登录 / 注册</button></span>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="holes" aria-hidden="true"></div>
+    <div class="kicker">WORD LAB · 实验记录本</div>
+    <h1>今天，背下这一页单词</h1>
+    <p>八本词书：小学、中学、四级、六级、考研、雅思、托福、GRE。闪卡翻面、听音辨义、拼写默写、四选一测验，错词自动进错词本，每天学满 20 个词来盖一枚打卡章。</p>
+    <div class="stats">
+      <div class="progress">
+        <div class="row"><span>今日进度</span><span id="todayText">0 / 20 词</span></div>
+        <div class="bar"><i id="todayBar"></i></div>
+        <div class="row" style="margin-top:8px"><span id="todayHint">学满 20 个词即可打卡</span><span id="dateText"></span></div>
+      </div>
+      <div class="stat"><b id="streakNum">0</b><span>连续打卡（天）</span></div>
+      <div class="stat"><b id="knownNum">0</b><span>已掌握单词</span></div>
+      <div class="stat"><b id="wrongNum">0</b><span>错词本</span></div>
+      <button class="stamp" id="checkinBtn" type="button">打卡<small id="checkinSub">盖章签到</small></button>
+    </div>
+  </section>
+
+  <nav class="cats" id="cats" aria-label="词书分类"></nav>
+
+  <div class="toolbar">
+    <div class="modes" id="modes" role="tablist" aria-label="学习模式">
+      <button class="mode on" data-mode="card" type="button">闪卡背词</button>
+      <button class="mode" data-mode="listen" type="button">听音辨义</button>
+      <button class="mode" data-mode="spell" type="button">拼写测试</button>
+      <button class="mode" data-mode="quiz" type="button">四选一</button>
+      <button class="mode" data-mode="list" type="button">词表</button>
+      <button class="mode" data-mode="wrong" type="button">错词本 <span class="n" id="wrongTabN"></span></button>
+    </div>
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e3b959" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索单词或中文释义，如 abandon / 放弃" autocomplete="off">
+    </label>
+  </div>
+
+  <main id="stage"></main>
+
+  <footer>
+    单词实验室 · word.dxsczsys.com<br>
+    <a href="https://dxsczsys.com/">大学生成长实验室主站</a> · 学习进度保存在本机浏览器，登录账号在各子站通用
+  </footer>
+</div>
+
+<div class="mask" id="authMask" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="modal">
+    <button class="x" id="authClose" type="button" aria-label="关闭">✕</button>
+    <h3 id="authTitle">统一登录</h3>
+    <p class="sub">与大学生成长实验室各子站共用一个账号，登录一次，处处通用。</p>
+    <div id="authMain">
+      <label for="email">邮箱</label>
+      <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+      <label for="password">密码</label>
+      <input id="password" type="password" placeholder="至少 6 位" autocomplete="current-password">
+      <button class="btn gold" id="doLogin" type="button">登录</button>
+      <button class="btn" id="doRegister" type="button">注册新账号</button>
+      <div class="links">
+        <button class="linkbtn" id="doMagic" type="button">发送邮箱登录链接</button>
+        <button class="linkbtn" id="doReset" type="button">忘记 / 设置密码</button>
+      </div>
+    </div>
+    <div id="authNewPass" style="display:none">
+      <p class="sub">邮箱验证已通过，请输入新密码。</p>
+      <label for="newPassword">新密码</label>
+      <input id="newPassword" type="password" placeholder="至少 6 位" autocomplete="new-password">
+      <label for="newPassword2">再输入一次</label>
+      <input id="newPassword2" type="password" placeholder="确认新密码" autocomplete="new-password">
+      <button class="btn gold" id="doSetPassword" type="button">保存新密码</button>
+    </div>
+    <div class="msg" id="authMsg"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
+<script>
+"use strict";
+/* ============ 词库数据：单词|音标|中文释义|例句（自编常用词表） ============ */
+var BOOKS = [
+{ id:"primary", name:"小学", words:[
+"apple|ˈæpl|n. 苹果|I eat an apple every day.",
+"banana|bəˈnɑːnə|n. 香蕉|The monkey likes bananas.",
+"cat|kæt|n. 猫|The cat is sleeping on the chair.",
+"dog|dɒɡ|n. 狗|My dog runs very fast.",
+"book|bʊk|n. 书|This book is very interesting.",
+"school|skuːl|n. 学校|I go to school by bus.",
+"teacher|ˈtiːtʃə|n. 老师|Our teacher is kind.",
+"friend|frend|n. 朋友|Tom is my best friend.",
+"family|ˈfæməli|n. 家庭|I love my family.",
+"water|ˈwɔːtə|n. 水|Please drink some water.",
+"milk|mɪlk|n. 牛奶|The baby drinks milk.",
+"bread|bred|n. 面包|We have bread for breakfast.",
+"egg|eɡ|n. 鸡蛋|She eats an egg in the morning.",
+"fish|fɪʃ|n. 鱼|There are many fish in the river.",
+"bird|bɜːd|n. 鸟|The bird can fly high.",
+"tree|triː|n. 树|There is a big tree in the park.",
+"flower|ˈflaʊə|n. 花|The flower smells sweet.",
+"sun|sʌn|n. 太阳|The sun rises in the east.",
+"moon|muːn|n. 月亮|The moon is bright tonight.",
+"star|stɑː|n. 星星|I can see many stars.",
+"rain|reɪn|n. 雨|It will rain tomorrow.",
+"snow|snəʊ|n. 雪|Children like playing in the snow.",
+"wind|wɪnd|n. 风|The wind is strong today.",
+"happy|ˈhæpi|adj. 快乐的|I feel happy today.",
+"big|bɪɡ|adj. 大的|This is a big house.",
+"small|smɔːl|adj. 小的|The box is too small.",
+"red|red|adj. 红色的|She wears a red dress.",
+"blue|bluː|adj. 蓝色的|The sky is blue.",
+"green|ɡriːn|adj. 绿色的|The grass is green in spring.",
+"yellow|ˈjeləʊ|adj. 黄色的|The banana is yellow.",
+"morning|ˈmɔːnɪŋ|n. 早晨|Good morning, everyone.",
+"night|naɪt|n. 夜晚|Stars come out at night.",
+"home|həʊm|n. 家|I go home at five.",
+"mother|ˈmʌðə|n. 母亲|My mother cooks dinner.",
+"father|ˈfɑːðə|n. 父亲|My father drives a car.",
+"sister|ˈsɪstə|n. 姐妹|My sister is ten years old.",
+"brother|ˈbrʌðə|n. 兄弟|I play football with my brother.",
+"hand|hænd|n. 手|Wash your hands before eating.",
+"eye|aɪ|n. 眼睛|She has big eyes.",
+"nose|nəʊz|n. 鼻子|The dog has a black nose.",
+"mouth|maʊθ|n. 嘴巴|Open your mouth, please.",
+"ear|ɪə|n. 耳朵|The rabbit has long ears.",
+"foot|fʊt|n. 脚|My foot hurts.",
+"head|hed|n. 头|He has a big head.",
+"run|rʌn|v. 跑|They run in the park.",
+"jump|dʒʌmp|v. 跳|The frog can jump.",
+"swim|swɪm|v. 游泳|I can swim in the pool.",
+"sing|sɪŋ|v. 唱歌|She sings very well.",
+"dance|dɑːns|v. 跳舞|They dance at the party.",
+"read|riːd|v. 阅读|I read stories at night.",
+"write|raɪt|v. 写|Please write your name here.",
+"play|pleɪ|v. 玩耍|Children play games after school.",
+"eat|iːt|v. 吃|We eat lunch at school.",
+"drink|drɪŋk|v. 喝|He drinks tea every day.",
+"sleep|sliːp|v. 睡觉|The baby sleeps early.",
+"love|lʌv|v. 爱|I love my parents.",
+"good|ɡʊd|adj. 好的|This is a good idea.",
+"beautiful|ˈbjuːtɪfl|adj. 美丽的|What a beautiful garden!",
+"house|haʊs|n. 房子|Their house is near the lake.",
+"car|kɑː|n. 汽车|The car is new."
+]},
+{ id:"middle", name:"中学", words:[
+"environment|ɪnˈvaɪrənmənt|n. 环境|We should protect the environment.",
+"develop|dɪˈveləp|v. 发展|The city develops quickly.",
+"society|səˈsaɪəti|n. 社会|We live in a modern society.",
+"culture|ˈkʌltʃə|n. 文化|Chinese culture has a long history.",
+"history|ˈhɪstri|n. 历史|History is my favorite subject.",
+"science|ˈsaɪəns|n. 科学|Science helps us understand the world.",
+"language|ˈlæŋɡwɪdʒ|n. 语言|English is a useful language.",
+"journey|ˈdʒɜːni|n. 旅行|We had a long journey by train.",
+"weather|ˈweðə|n. 天气|The weather is fine today.",
+"mountain|ˈmaʊntɪn|n. 山|They climbed the mountain yesterday.",
+"river|ˈrɪvə|n. 河|The river runs through the town.",
+"village|ˈvɪlɪdʒ|n. 村庄|He was born in a small village.",
+"city|ˈsɪti|n. 城市|Beijing is a big city.",
+"country|ˈkʌntri|n. 国家；乡村|China is a great country.",
+"question|ˈkwestʃən|n. 问题|May I ask a question?",
+"answer|ˈɑːnsə|v. 回答|Please answer my question.",
+"problem|ˈprɒbləm|n. 难题|We solved the problem together.",
+"important|ɪmˈpɔːtnt|adj. 重要的|Health is very important.",
+"different|ˈdɪfrənt|adj. 不同的|They have different hobbies.",
+"difficult|ˈdɪfɪkəlt|adj. 困难的|The exam was difficult.",
+"decide|dɪˈsaɪd|v. 决定|We decided to leave early.",
+"believe|bɪˈliːv|v. 相信|I believe you can do it.",
+"remember|rɪˈmembə|v. 记得|Remember to bring your book.",
+"forget|fəˈɡet|v. 忘记|Do not forget your homework.",
+"improve|ɪmˈpruːv|v. 提高|Reading can improve your English.",
+"practice|ˈpræktɪs|n. 练习|Practice makes perfect.",
+"prepare|prɪˈpeə|v. 准备|She is preparing for the exam.",
+"choose|tʃuːz|v. 选择|Choose the right answer.",
+"describe|dɪˈskraɪb|v. 描述|Can you describe your hometown?",
+"explain|ɪkˈspleɪn|v. 解释|The teacher explained the rule.",
+"discover|dɪˈskʌvə|v. 发现|Scientists discovered a new star.",
+"invent|ɪnˈvent|v. 发明|Edison invented the light bulb.",
+"protect|prəˈtekt|v. 保护|We must protect wild animals.",
+"encourage|ɪnˈkʌrɪdʒ|v. 鼓励|Teachers encourage us to read more.",
+"success|səkˈses|n. 成功|Hard work leads to success.",
+"failure|ˈfeɪljə|n. 失败|Failure is the mother of success.",
+"health|helθ|n. 健康|Good health is important.",
+"exercise|ˈeksəsaɪz|n. 锻炼|Exercise keeps us healthy.",
+"habit|ˈhæbɪt|n. 习惯|Reading is a good habit.",
+"future|ˈfjuːtʃə|n. 未来|We hope for a bright future.",
+"dream|driːm|n. 梦想|My dream is to be a teacher.",
+"brave|breɪv|adj. 勇敢的|The brave boy saved the cat.",
+"polite|pəˈlaɪt|adj. 有礼貌的|It is polite to say thank you.",
+"honest|ˈɒnɪst|adj. 诚实的|He is an honest boy.",
+"careful|ˈkeəfl|adj. 小心的|Be careful when you cross the road.",
+"serious|ˈsɪəriəs|adj. 认真的；严重的|He is serious about his study.",
+"popular|ˈpɒpjələ|adj. 受欢迎的|Football is popular with students.",
+"famous|ˈfeɪməs|adj. 著名的|He is a famous singer.",
+"modern|ˈmɒdn|adj. 现代的|The building looks modern.",
+"traditional|trəˈdɪʃənl|adj. 传统的|We wear traditional clothes at the festival.",
+"natural|ˈnætʃrəl|adj. 自然的|The lake is a natural wonder.",
+"special|ˈspeʃl|adj. 特别的|Today is a special day.",
+"useful|ˈjuːsfl|adj. 有用的|The dictionary is useful.",
+"comfortable|ˈkʌmftəbl|adj. 舒服的|The chair is comfortable.",
+"delicious|dɪˈlɪʃəs|adj. 美味的|The soup is delicious.",
+"excited|ɪkˈsaɪtɪd|adj. 兴奋的|We are excited about the trip.",
+"tired|ˈtaɪəd|adj. 疲倦的|I feel tired after work.",
+"hungry|ˈhʌŋɡri|adj. 饿的|The children are hungry.",
+"busy|ˈbɪzi|adj. 忙碌的|She is busy with her homework.",
+"free|friː|adj. 自由的；空闲的|Are you free this evening?"
+]},
+{ id:"cet4", name:"四级", words:[
+"abandon|əˈbændən|v. 放弃|He abandoned his plan.",
+"ability|əˈbɪləti|n. 能力|She has the ability to lead.",
+"abroad|əˈbrɔːd|adv. 在国外|He studied abroad for two years.",
+"absence|ˈæbsəns|n. 缺席|His absence was noticed.",
+"absorb|əbˈzɔːb|v. 吸收|Plants absorb water from the soil.",
+"abstract|ˈæbstrækt|adj. 抽象的|The idea is too abstract.",
+"access|ˈækses|n. 机会；通道|Students have access to the library.",
+"accident|ˈæksɪdənt|n. 事故|The accident happened at night.",
+"accompany|əˈkʌmpəni|v. 陪伴|She accompanied me to the hospital.",
+"accomplish|əˈkʌmplɪʃ|v. 完成|We accomplished the task on time.",
+"account|əˈkaʊnt|n. 账户；叙述|He opened a bank account.",
+"accurate|ˈækjərət|adj. 准确的|The report is accurate.",
+"achieve|əˈtʃiːv|v. 实现|You can achieve your goal.",
+"acknowledge|əkˈnɒlɪdʒ|v. 承认|He acknowledged his mistake.",
+"acquire|əˈkwaɪə|v. 获得|She acquired new skills.",
+"adapt|əˈdæpt|v. 适应|He adapted to the new environment.",
+"adequate|ˈædɪkwət|adj. 足够的|We have adequate time.",
+"adjust|əˈdʒʌst|v. 调整|Please adjust the volume.",
+"administration|ədˌmɪnɪˈstreɪʃn|n. 管理|The administration announced new rules.",
+"admit|ədˈmɪt|v. 承认|He admitted the truth.",
+"adopt|əˈdɒpt|v. 采用|They adopted a new method.",
+"advance|ədˈvɑːns|v. 前进；进步|Technology advances rapidly.",
+"advantage|ədˈvɑːntɪdʒ|n. 优势|English gives you an advantage.",
+"adventure|ədˈventʃə|n. 冒险|The trip was a great adventure.",
+"advertise|ˈædvətaɪz|v. 做广告|They advertise on TV.",
+"advice|ədˈvaɪs|n. 建议|Thank you for your advice.",
+"affect|əˈfekt|v. 影响|Weather affects our mood.",
+"afford|əˈfɔːd|v. 负担得起|I cannot afford the car.",
+"agency|ˈeɪdʒənsi|n. 机构|She works for a travel agency.",
+"agenda|əˈdʒendə|n. 议程|The meeting agenda is ready.",
+"alternative|ɔːlˈtɜːnətɪv|n. 替代方案|We need an alternative plan.",
+"amount|əˈmaʊnt|n. 数量|A large amount of money was spent.",
+"announce|əˈnaʊns|v. 宣布|They announced the results.",
+"annual|ˈænjuəl|adj. 每年的|The annual meeting is in June.",
+"apparent|əˈpærənt|adj. 明显的|The reason is apparent.",
+"appeal|əˈpiːl|v. 呼吁；吸引|The idea appeals to young people.",
+"apply|əˈplaɪ|v. 申请|He applied for the job.",
+"appoint|əˈpɔɪnt|v. 任命|She was appointed manager.",
+"appreciate|əˈpriːʃieɪt|v. 欣赏；感激|I appreciate your help.",
+"approach|əˈprəʊtʃ|n. 方法；接近|Try a different approach.",
+"appropriate|əˈprəʊpriət|adj. 合适的|Wear appropriate clothes.",
+"approve|əˈpruːv|v. 批准|The plan was approved.",
+"argument|ˈɑːɡjumənt|n. 争论；论点|They had an argument.",
+"arise|əˈraɪz|v. 出现|Problems may arise later.",
+"arrange|əˈreɪndʒ|v. 安排|We arranged a meeting.",
+"article|ˈɑːtɪkl|n. 文章|I read an article about space.",
+"aspect|ˈæspekt|n. 方面|Consider every aspect.",
+"assess|əˈses|v. 评估|Teachers assess the progress of students.",
+"assign|əˈsaɪn|v. 分配；布置|The teacher assigned homework.",
+"assist|əˈsɪst|v. 帮助|Nurses assist doctors.",
+"assume|əˈsjuːm|v. 假定|I assume he is right.",
+"assure|əˈʃʊə|v. 保证|I assure you it is safe.",
+"attach|əˈtætʃ|v. 附上|Attach the file to the email.",
+"attempt|əˈtempt|v. 尝试|He attempted to climb the mountain.",
+"attend|əˈtend|v. 出席|She attended the lecture.",
+"attitude|ˈætɪtjuːd|n. 态度|Keep a positive attitude.",
+"attract|əˈtrækt|v. 吸引|The show attracts many visitors.",
+"audience|ˈɔːdiəns|n. 观众|The audience applauded loudly.",
+"authority|ɔːˈθɒrəti|n. 权威；当局|He is an authority on history.",
+"available|əˈveɪləbl|adj. 可获得的|Tickets are available online."
+]},
+{ id:"cet6", name:"六级", words:[
+"abolish|əˈbɒlɪʃ|v. 废除|The law was abolished.",
+"abrupt|əˈbrʌpt|adj. 突然的|His departure was abrupt.",
+"absurd|əbˈsɜːd|adj. 荒谬的|The idea sounds absurd.",
+"abundant|əˈbʌndənt|adj. 丰富的|The region has abundant resources.",
+"accelerate|əkˈseləreɪt|v. 加速|The car accelerated quickly.",
+"accumulate|əˈkjuːmjəleɪt|v. 积累|Dust accumulated on the shelf.",
+"accuse|əˈkjuːz|v. 指控|He was accused of theft.",
+"acquaint|əˈkweɪnt|v. 使熟悉|Please acquaint yourself with the rules.",
+"adhere|ədˈhɪə|v. 坚持|We adhere to the principles.",
+"adjacent|əˈdʒeɪsnt|adj. 相邻的|The park is adjacent to the school.",
+"advocate|ˈædvəkeɪt|v. 提倡|She advocates equal rights.",
+"affluent|ˈæfluənt|adj. 富裕的|They live in an affluent area.",
+"aggravate|ˈæɡrəveɪt|v. 加重|Stress aggravates the illness.",
+"allocate|ˈæləkeɪt|v. 分配|Resources were allocated fairly.",
+"alter|ˈɔːltə|v. 改变|The plan was altered slightly.",
+"ambiguous|æmˈbɪɡjuəs|adj. 模棱两可的|His answer was ambiguous.",
+"ambitious|æmˈbɪʃəs|adj. 有雄心的|She is an ambitious student.",
+"amend|əˈmend|v. 修订|The contract was amended.",
+"anticipate|ænˈtɪsɪpeɪt|v. 预料|We anticipate a rise in prices.",
+"anxious|ˈæŋkʃəs|adj. 焦虑的|He felt anxious before the exam.",
+"apparatus|ˌæpəˈreɪtəs|n. 设备|The lab has new apparatus.",
+"arduous|ˈɑːdjuəs|adj. 艰巨的|The task was arduous.",
+"assemble|əˈsembl|v. 组装；集合|Workers assembled the machine.",
+"assert|əˈsɜːt|v. 断言|He asserted his innocence.",
+"asset|ˈæset|n. 资产|Knowledge is a valuable asset.",
+"assimilate|əˈsɪməleɪt|v. 同化；吸收|Immigrants assimilate into society.",
+"associate|əˈsəʊʃieɪt|v. 联系|I associate summer with ice cream.",
+"assumption|əˈsʌmpʃn|n. 假设|The assumption proved wrong.",
+"attain|əˈteɪn|v. 获得|She attained her goal.",
+"attribute|əˈtrɪbjuːt|v. 归因于|He attributes success to effort.",
+"audit|ˈɔːdɪt|v. 审计|The accounts were audited.",
+"authentic|ɔːˈθentɪk|adj. 真实的|The painting is authentic.",
+"autonomy|ɔːˈtɒnəmi|n. 自主|The region enjoys autonomy.",
+"avail|əˈveɪl|v. 利用|Avail yourself of the opportunity.",
+"avert|əˈvɜːt|v. 避免|He averted a crisis.",
+"awkward|ˈɔːkwəd|adj. 尴尬的|There was an awkward silence.",
+"barrier|ˈbæriə|n. 障碍|Language is a barrier.",
+"beneficial|ˌbenɪˈfɪʃl|adj. 有益的|Exercise is beneficial to health.",
+"bias|ˈbaɪəs|n. 偏见|The report shows bias.",
+"bilingual|baɪˈlɪŋɡwəl|adj. 双语的|She is bilingual in Chinese and English.",
+"boundary|ˈbaʊndəri|n. 边界|The river forms the boundary.",
+"bribe|braɪb|n. 贿赂|He refused the bribe.",
+"brutal|ˈbruːtl|adj. 残忍的|The war was brutal.",
+"budget|ˈbʌdʒɪt|n. 预算|We have a tight budget.",
+"bureau|ˈbjʊərəʊ|n. 局；处|He works in a government bureau.",
+"candidate|ˈkændɪdət|n. 候选人|She is a candidate for the job.",
+"capable|ˈkeɪpəbl|adj. 有能力的|He is capable of hard work.",
+"capacity|kəˈpæsəti|n. 容量；能力|The hall has a capacity of 500.",
+"cater|ˈkeɪtə|v. 迎合|The hotel caters to tourists.",
+"cautious|ˈkɔːʃəs|adj. 谨慎的|Be cautious with strangers.",
+"cease|siːs|v. 停止|The rain ceased at noon.",
+"census|ˈsensəs|n. 人口普查|The census is held every ten years.",
+"chronic|ˈkrɒnɪk|adj. 慢性的|He suffers from chronic pain.",
+"circumstance|ˈsɜːkəmstəns|n. 情况|Under no circumstance should you lie.",
+"cite|saɪt|v. 引用|She cited a famous poem.",
+"civil|ˈsɪvl|adj. 公民的；民用的|Civil rights are protected.",
+"clarify|ˈklærəfaɪ|v. 澄清|Please clarify your point.",
+"classify|ˈklæsɪfaɪ|v. 分类|Books are classified by subject.",
+"clause|klɔːz|n. 条款|Read the clause carefully.",
+"coincide|ˌkəʊɪnˈsaɪd|v. 同时发生|The two events coincided."
+]},
+{ id:"kaoyan", name:"考研", words:[
+"academic|ˌækəˈdemɪk|adj. 学术的|Academic research takes time.",
+"concept|ˈkɒnsept|n. 概念|The concept is hard to grasp.",
+"context|ˈkɒntekst|n. 背景；语境|Read the word in context.",
+"define|dɪˈfaɪn|v. 定义|Define the term clearly.",
+"distribute|dɪˈstrɪbjuːt|v. 分发；分布|Food was distributed to villagers.",
+"economy|ɪˈkɒnəmi|n. 经济|The economy is growing.",
+"factor|ˈfæktə|n. 因素|Price is a key factor.",
+"function|ˈfʌŋkʃn|n. 功能|The function of the heart is to pump blood.",
+"identify|aɪˈdentɪfaɪ|v. 识别|Can you identify the problem?",
+"income|ˈɪnkʌm|n. 收入|His income increased.",
+"indicate|ˈɪndɪkeɪt|v. 表明|The data indicate a trend.",
+"individual|ˌɪndɪˈvɪdʒuəl|n. 个人|Each individual has rights.",
+"interpret|ɪnˈtɜːprɪt|v. 解释|How do you interpret the poem?",
+"involve|ɪnˈvɒlv|v. 涉及|The job involves travel.",
+"issue|ˈɪʃuː|n. 问题；议题|Pollution is a serious issue.",
+"labor|ˈleɪbə|n. 劳动|Labor costs are rising.",
+"legal|ˈliːɡl|adj. 法律的|It is a legal matter.",
+"major|ˈmeɪdʒə|adj. 主要的|Air pollution is a major problem.",
+"method|ˈmeθəd|n. 方法|This method works well.",
+"occur|əˈkɜː|v. 发生|The accident occurred at dawn.",
+"percent|pəˈsent|n. 百分比|Fifty percent of students passed.",
+"period|ˈpɪəriəd|n. 时期|During this period, prices rose.",
+"policy|ˈpɒləsi|n. 政策|The new policy helps farmers.",
+"principle|ˈprɪnsəpl|n. 原则|Honesty is a basic principle.",
+"procedure|prəˈsiːdʒə|n. 程序|Follow the procedure carefully.",
+"process|ˈprəʊses|n. 过程|Learning is a long process.",
+"require|rɪˈkwaɪə|v. 需要|The job requires patience.",
+"research|rɪˈsɜːtʃ|n. 研究|She does research on climate.",
+"respond|rɪˈspɒnd|v. 回应|He responded to the letter.",
+"role|rəʊl|n. 角色|Teachers play an important role.",
+"section|ˈsekʃn|n. 部分|Read the first section.",
+"sector|ˈsektə|n. 部门；行业|The service sector is growing.",
+"significant|sɪɡˈnɪfɪkənt|adj. 显著的|There was a significant change.",
+"similar|ˈsɪmələ|adj. 相似的|The two cases are similar.",
+"source|sɔːs|n. 来源|The sun is a source of energy.",
+"specific|spəˈsɪfɪk|adj. 具体的|Give a specific example.",
+"structure|ˈstrʌktʃə|n. 结构|The structure of the essay is clear.",
+"theory|ˈθɪəri|n. 理论|The theory was proved.",
+"vary|ˈveəri|v. 变化|Prices vary by season.",
+"concentrate|ˈkɒnsntreɪt|v. 集中|Concentrate on your work.",
+"consequence|ˈkɒnsɪkwəns|n. 后果|Every action has consequences.",
+"consist|kənˈsɪst|v. 组成|The team consists of ten members.",
+"constant|ˈkɒnstənt|adj. 持续的|The noise was constant.",
+"construct|kənˈstrʌkt|v. 建造|They constructed a bridge.",
+"consume|kənˈsjuːm|v. 消耗|Cars consume fuel.",
+"contribute|kənˈtrɪbjuːt|v. 贡献|Everyone contributed to the project.",
+"convention|kənˈvenʃn|n. 惯例；会议|By convention, we shake hands.",
+"coordinate|kəʊˈɔːdɪneɪt|v. 协调|We coordinated the efforts.",
+"core|kɔː|n. 核心|The core issue is trust.",
+"corporate|ˈkɔːpərət|adj. 公司的|Corporate profits rose.",
+"correspond|ˌkɒrəˈspɒnd|v. 对应|The words correspond to the pictures.",
+"criteria|kraɪˈtɪəriə|n. 标准|The criteria are strict.",
+"crucial|ˈkruːʃl|adj. 至关重要的|Timing is crucial.",
+"debate|dɪˈbeɪt|v. 辩论|They debated the issue.",
+"decade|ˈdekeɪd|n. 十年|The city changed over a decade.",
+"decline|dɪˈklaɪn|v. 下降|Sales declined last year.",
+"deduce|dɪˈdjuːs|v. 推断|We deduced the answer.",
+"demonstrate|ˈdemənstreɪt|v. 证明；演示|The experiment demonstrates the theory.",
+"denote|dɪˈnəʊt|v. 表示|The symbol denotes danger.",
+"derive|dɪˈraɪv|v. 源自|The word derives from Latin."
+]},
+{ id:"ielts", name:"雅思", words:[
+"accommodation|əˌkɒməˈdeɪʃn|n. 住宿|Accommodation is expensive in London.",
+"achievement|əˈtʃiːvmənt|n. 成就|Winning the prize was a great achievement.",
+"advertisement|ədˈvɜːtɪsmənt|n. 广告|The advertisement attracted attention.",
+"agriculture|ˈæɡrɪkʌltʃə|n. 农业|Agriculture is vital to the economy.",
+"atmosphere|ˈætməsfɪə|n. 大气；氛围|The atmosphere was friendly.",
+"behavior|bɪˈheɪvjə|n. 行为|His behavior improved.",
+"challenge|ˈtʃælɪndʒ|n. 挑战|Learning English is a challenge.",
+"colleague|ˈkɒliːɡ|n. 同事|My colleague helped me.",
+"commute|kəˈmjuːt|v. 通勤|She commutes by subway.",
+"community|kəˈmjuːnəti|n. 社区|The community built a library.",
+"competition|ˌkɒmpəˈtɪʃn|n. 竞争|Competition is fierce.",
+"congestion|kənˈdʒestʃn|n. 拥堵|Traffic congestion is serious.",
+"consumption|kənˈsʌmpʃn|n. 消费|Energy consumption increased.",
+"convenient|kənˈviːniənt|adj. 方便的|The shop is convenient.",
+"cooperate|kəʊˈɒpəreɪt|v. 合作|We cooperated on the project.",
+"curriculum|kəˈrɪkjələm|n. 课程|The curriculum includes art.",
+"demand|dɪˈmɑːnd|n. 需求|Demand for housing is high.",
+"destination|ˌdestɪˈneɪʃn|n. 目的地|Paris is a popular destination.",
+"discipline|ˈdɪsəplɪn|n. 纪律|Discipline is important at school.",
+"disease|dɪˈziːz|n. 疾病|The disease spread quickly.",
+"domestic|dəˈmestɪk|adj. 国内的；家庭的|Domestic flights are cheaper.",
+"educate|ˈedʒukeɪt|v. 教育|Parents educate their children.",
+"efficient|ɪˈfɪʃnt|adj. 高效的|The new system is efficient.",
+"emission|ɪˈmɪʃn|n. 排放|Carbon emissions must fall.",
+"employ|ɪmˈplɔɪ|v. 雇用|The factory employs 500 workers.",
+"energy|ˈenədʒi|n. 能源|Solar energy is clean.",
+"entertainment|ˌentəˈteɪnmənt|n. 娱乐|Music is a form of entertainment.",
+"equipment|ɪˈkwɪpmənt|n. 设备|The gym has modern equipment.",
+"essential|ɪˈsenʃl|adj. 必不可少的|Water is essential for life.",
+"estimate|ˈestɪmeɪt|v. 估计|Estimate the cost first.",
+"evidence|ˈevɪdəns|n. 证据|There is no evidence.",
+"expand|ɪkˈspænd|v. 扩大|The company expanded overseas.",
+"expense|ɪkˈspens|n. 费用|Travel expenses are high.",
+"experiment|ɪkˈsperɪmənt|n. 实验|The experiment succeeded.",
+"facility|fəˈsɪləti|n. 设施|The school has sports facilities.",
+"flexible|ˈfleksəbl|adj. 灵活的|Working hours are flexible.",
+"forecast|ˈfɔːkɑːst|n. 预测|The forecast says rain.",
+"foundation|faʊnˈdeɪʃn|n. 基础|A good foundation matters.",
+"generation|ˌdʒenəˈreɪʃn|n. 一代|The younger generation loves phones.",
+"global|ˈɡləʊbl|adj. 全球的|Climate change is a global issue.",
+"government|ˈɡʌvənmənt|n. 政府|The government built new roads.",
+"graduate|ˈɡrædʒuət|n. 毕业生|She is a university graduate.",
+"guarantee|ˌɡærənˈtiː|n. 保证|The product has a guarantee.",
+"habitat|ˈhæbɪtæt|n. 栖息地|Forests are habitats for animals.",
+"heritage|ˈherɪtɪdʒ|n. 遗产|Protect our cultural heritage.",
+"import|ˈɪmpɔːt|v. 进口|The country imports oil.",
+"incentive|ɪnˈsentɪv|n. 激励|Bonuses are an incentive.",
+"industry|ˈɪndəstri|n. 工业|The car industry is growing.",
+"ingredient|ɪnˈɡriːdiənt|n. 成分|Mix all the ingredients.",
+"innovation|ˌɪnəˈveɪʃn|n. 创新|Innovation drives progress.",
+"insurance|ɪnˈʃʊərəns|n. 保险|He bought health insurance.",
+"investment|ɪnˈvestmənt|n. 投资|Investment brings returns.",
+"landscape|ˈlændskeɪp|n. 风景|The landscape is beautiful.",
+"leisure|ˈleʒə|n. 休闲|Leisure time is precious.",
+"manufacture|ˌmænjəˈfæktʃə|v. 制造|The factory manufactures cars.",
+"measure|ˈmeʒə|n. 措施；测量|Measures were taken to save water.",
+"museum|mjuˈziːəm|n. 博物馆|We visited the museum.",
+"network|ˈnetwɜːk|n. 网络|The network is fast.",
+"nutrient|ˈnjuːtriənt|n. 营养素|Vegetables contain nutrients.",
+"obesity|əʊˈbiːsəti|n. 肥胖|Obesity is a health problem."
+]},
+{ id:"toefl", name:"托福", words:[
+"hypothesis|haɪˈpɒθəsɪs|n. 假设|The hypothesis was tested.",
+"organism|ˈɔːɡənɪzəm|n. 生物|Every organism needs water.",
+"photosynthesis|ˌfəʊtəʊˈsɪnθəsɪs|n. 光合作用|Plants make food by photosynthesis.",
+"gravity|ˈɡrævəti|n. 重力|Gravity pulls objects down.",
+"fossil|ˈfɒsl|n. 化石|Fossils tell us about the past.",
+"glacier|ˈɡlæsiə|n. 冰川|The glacier is melting.",
+"volcano|vɒlˈkeɪnəʊ|n. 火山|The volcano erupted.",
+"earthquake|ˈɜːθkweɪk|n. 地震|The earthquake damaged buildings.",
+"erosion|ɪˈrəʊʒn|n. 侵蚀|Erosion shapes the land.",
+"sediment|ˈsedɪmənt|n. 沉积物|Sediment settled at the bottom.",
+"climate|ˈklaɪmət|n. 气候|The climate is warm here.",
+"species|ˈspiːʃiːz|n. 物种|Many species are endangered.",
+"evolution|ˌiːvəˈluːʃn|n. 进化|Evolution takes millions of years.",
+"adaptation|ˌædæpˈteɪʃn|n. 适应|Adaptation helps survival.",
+"predator|ˈpredətə|n. 捕食者|Lions are predators.",
+"prey|preɪ|n. 猎物|The owl hunts its prey.",
+"migrate|maɪˈɡreɪt|v. 迁徙|Birds migrate in winter.",
+"extinct|ɪkˈstɪŋkt|adj. 灭绝的|Dinosaurs are extinct.",
+"conserve|kənˈsɜːv|v. 保护；节约|We must conserve water.",
+"resource|rɪˈsɔːs|n. 资源|Natural resources are limited.",
+"mineral|ˈmɪnərəl|n. 矿物|Coal is a mineral.",
+"continent|ˈkɒntɪnənt|n. 大陆|Africa is a continent.",
+"ocean|ˈəʊʃn|n. 海洋|The ocean is deep.",
+"tide|taɪd|n. 潮汐|The tide is coming in.",
+"current|ˈkʌrənt|n. 水流；电流|The current is strong.",
+"orbit|ˈɔːbɪt|n. 轨道|The moon moves in orbit around the earth.",
+"planet|ˈplænɪt|n. 行星|Mars is a planet.",
+"telescope|ˈtelɪskəʊp|n. 望远镜|We saw stars through a telescope.",
+"molecule|ˈmɒlɪkjuːl|n. 分子|Water molecules contain hydrogen.",
+"atom|ˈætəm|n. 原子|Atoms are tiny.",
+"element|ˈelɪmənt|n. 元素|Oxygen is an element.",
+"compound|ˈkɒmpaʊnd|n. 化合物|Salt is a compound.",
+"reaction|riˈækʃn|n. 反应|The reaction produced heat.",
+"temperature|ˈtemprətʃə|n. 温度|The temperature dropped.",
+"pressure|ˈpreʃə|n. 压力|Air pressure changes.",
+"density|ˈdensəti|n. 密度|Lead has high density.",
+"velocity|vɪˈlɒsəti|n. 速度|The velocity increased.",
+"friction|ˈfrɪkʃn|n. 摩擦|Friction slows the car.",
+"magnet|ˈmæɡnɪt|n. 磁铁|The magnet attracts iron.",
+"circuit|ˈsɜːkɪt|n. 电路|The circuit is broken.",
+"lecture|ˈlektʃə|n. 讲座|The lecture was interesting.",
+"assignment|əˈsaɪnmənt|n. 作业|Finish the assignment tonight.",
+"semester|sɪˈmestə|n. 学期|The semester ends in June.",
+"tuition|tjuˈɪʃn|n. 学费|Tuition fees rose.",
+"scholarship|ˈskɒləʃɪp|n. 奖学金|She won a scholarship.",
+"campus|ˈkæmpəs|n. 校园|The campus is beautiful.",
+"dormitory|ˈdɔːmətri|n. 宿舍|He lives in a dormitory.",
+"professor|prəˈfesə|n. 教授|The professor explained the theory.",
+"thesis|ˈθiːsɪs|n. 论文|She wrote a thesis on history.",
+"analyze|ˈænəlaɪz|v. 分析|Analyze the data carefully.",
+"summarize|ˈsʌməraɪz|v. 总结|Summarize the passage.",
+"contrast|ˈkɒntrɑːst|v. 对比|Contrast the two ideas.",
+"compare|kəmˈpeə|v. 比较|Compare prices before buying.",
+"predict|prɪˈdɪkt|v. 预测|Scientists predict rain.",
+"observe|əbˈzɜːv|v. 观察|Observe the experiment.",
+"volume|ˈvɒljuːm|n. 体积；音量|Measure the volume of the box.",
+"ancient|ˈeɪnʃənt|adj. 古代的|Ancient people built pyramids.",
+"civilization|ˌsɪvəlaɪˈzeɪʃn|n. 文明|Civilization developed along rivers.",
+"irrigation|ˌɪrɪˈɡeɪʃn|n. 灌溉|Irrigation helps crops grow.",
+"harvest|ˈhɑːvɪst|v. 收获|Farmers harvest wheat in autumn."
+]},
+{ id:"gre", name:"GRE", words:[
+"abate|əˈbeɪt|v. 减弱|The storm abated.",
+"aberrant|æˈberənt|adj. 异常的|His aberrant behavior worried us.",
+"abjure|əbˈdʒʊə|v. 发誓放弃|He abjured his former beliefs.",
+"abnegation|ˌæbnɪˈɡeɪʃn|n. 克制；放弃|Her abnegation impressed everyone.",
+"abrogate|ˈæbrəɡeɪt|v. 废除|The treaty was abrogated.",
+"abscond|əbˈskɒnd|v. 潜逃|The thief absconded with the money.",
+"abstruse|əbˈstruːs|adj. 深奥的|The theory is abstruse.",
+"acerbic|əˈsɜːbɪk|adj. 尖刻的|Her acerbic remarks hurt him.",
+"acumen|ˈækjəmən|n. 敏锐|He has business acumen.",
+"adamant|ˈædəmənt|adj. 坚定不移的|She was adamant about leaving.",
+"admonish|ədˈmɒnɪʃ|v. 告诫|The teacher admonished the students.",
+"adulterate|əˈdʌltəreɪt|v. 掺假|The milk was adulterated.",
+"aesthetic|iːsˈθetɪk|adj. 审美的|The design has aesthetic appeal.",
+"affable|ˈæfəbl|adj. 和蔼的|He is an affable host.",
+"alacrity|əˈlækrəti|n. 敏捷；乐意|She accepted with alacrity.",
+"alienate|ˈeɪliəneɪt|v. 疏远|His rudeness alienated friends.",
+"alleviate|əˈliːvieɪt|v. 缓解|Medicine alleviates pain.",
+"amalgam|əˈmælɡəm|n. 混合物|The style is an amalgam of cultures.",
+"ambivalent|æmˈbɪvələnt|adj. 矛盾的|He felt ambivalent about the offer.",
+"ameliorate|əˈmiːliəreɪt|v. 改善|Steps were taken to ameliorate conditions.",
+"anachronism|əˈnækrənɪzəm|n. 时代错误|The sword is an anachronism today.",
+"analogous|əˈnæləɡəs|adj. 类似的|The heart is analogous to a pump.",
+"anarchy|ˈænəki|n. 无政府状态|The country fell into anarchy.",
+"anecdote|ˈænɪkdəʊt|n. 轶事|He told an amusing anecdote.",
+"animosity|ˌænɪˈmɒsəti|n. 敌意|There is animosity between them.",
+"anomaly|əˈnɒməli|n. 异常|The result was an anomaly.",
+"antediluvian|ˌæntidɪˈluːviən|adj. 古老的|His views are antediluvian.",
+"apathy|ˈæpəθi|n. 冷漠|Voter apathy is a problem.",
+"aphorism|ˈæfərɪzəm|n. 格言|He quoted an aphorism.",
+"aplomb|əˈplɒm|n. 沉着|She handled it with aplomb.",
+"apocryphal|əˈpɒkrɪfl|adj. 真伪可疑的|The story is apocryphal.",
+"appease|əˈpiːz|v. 安抚|They tried to appease the crowd.",
+"apprise|əˈpraɪz|v. 告知|Please apprise me of changes.",
+"approbation|ˌæprəˈbeɪʃn|n. 认可|The plan won approbation.",
+"arbitrary|ˈɑːbɪtrəri|adj. 任意的|The choice was arbitrary.",
+"arcane|ɑːˈkeɪn|adj. 神秘的|Arcane rituals were performed.",
+"archaic|ɑːˈkeɪɪk|adj. 古老的|The word is archaic.",
+"ardent|ˈɑːdnt|adj. 热情的|He is an ardent supporter.",
+"articulate|ɑːˈtɪkjələt|adj. 善于表达的|She is articulate and clear.",
+"ascetic|əˈsetɪk|adj. 苦行的|He leads an ascetic life.",
+"aspersion|əˈspɜːʃn|n. 诽谤|He cast aspersions on her character.",
+"assiduous|əˈsɪdjuəs|adj. 勤勉的|She is an assiduous student.",
+"assuage|əˈsweɪdʒ|v. 缓和|He assuaged her fears.",
+"astute|əˈstjuːt|adj. 精明的|An astute investor bought early.",
+"atrophy|ˈætrəfi|v. 萎缩|Muscles atrophy without use.",
+"attenuate|əˈtenjueɪt|v. 减弱|The signal was attenuated.",
+"audacious|ɔːˈdeɪʃəs|adj. 大胆的|It was an audacious plan.",
+"austere|ɔːˈstɪə|adj. 朴素的；严厉的|The room was austere.",
+"avarice|ˈævərɪs|n. 贪婪|Avarice ruined him.",
+"aver|əˈvɜː|v. 断言|He averred his innocence.",
+"avid|ˈævɪd|adj. 热切的|She is an avid reader.",
+"banal|bəˈnɑːl|adj. 平庸的|The speech was banal.",
+"belie|bɪˈlaɪ|v. 掩饰；与…不符|His smile belied his anger.",
+"bellicose|ˈbelɪkəʊs|adj. 好战的|The bellicose nation threatened war.",
+"belligerent|bɪˈlɪdʒərənt|adj. 交战的|Belligerent nations signed a treaty.",
+"benevolent|bɪˈnevələnt|adj. 仁慈的|A benevolent donor gave money.",
+"benign|bɪˈnaɪn|adj. 良性的；温和的|The tumor is benign.",
+"bequest|bɪˈkwest|n. 遗产|She left a bequest to charity.",
+"berate|bɪˈreɪt|v. 斥责|He berated the lazy workers.",
+"bereft|bɪˈreft|adj. 失去的|She felt bereft after his death."
+]}
+];
+/* 解析词条 */
+BOOKS.forEach(function(b){
+  b.list = b.words.map(function(s){
+    var p = s.split("|");
+    return { w:p[0], phon:p[1], mean:p[2], ex:p[3], book:b.id, bookName:b.name };
+  });
+});
+var ALL = [];
+BOOKS.forEach(function(b){ ALL = ALL.concat(b.list); });
+
+/* ============ 本地进度（错词本 / 已掌握 / 每日打卡） ============ */
+var GOAL = 20, LS_KEY = "wordlab.v1";
+var store = { known:{}, wrong:{}, days:{} };
+try { var saved = JSON.parse(localStorage.getItem(LS_KEY) || "null"); if (saved) store = saved; } catch(e){}
+function save(){ try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch(e){} }
+function keyOf(x){ return x.book + ":" + x.w; }
+function todayStr(d){ d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+function dayRec(){ var t = todayStr(); if(!store.days[t]) store.days[t] = { studied:{}, checked:false }; return store.days[t]; }
+function markStudied(x){ dayRec().studied[keyOf(x)] = 1; save(); renderStats(); }
+function addWrong(x){
+  var k = keyOf(x);
+  if(!store.wrong[k]) store.wrong[k] = { w:x.w, phon:x.phon, mean:x.mean, ex:x.ex, book:x.book, bookName:x.bookName, count:0 };
+  store.wrong[k].count++; save(); renderStats();
+}
+function clearWrong(x){ if(store.wrong[keyOf(x)]){ delete store.wrong[keyOf(x)]; save(); renderStats(); } }
+function streak(){
+  var n = 0, d = new Date();
+  if(!(store.days[todayStr(d)] && store.days[todayStr(d)].checked)) d.setDate(d.getDate()-1);
+  while(store.days[todayStr(d)] && store.days[todayStr(d)].checked){ n++; d.setDate(d.getDate()-1); }
+  return n;
+}
+
+/* ============ 工具 ============ */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function shuffle(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show");},2600); }
+var SPEAK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 8.8a4.5 4.5 0 0 1 0 6.4M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="#8a6d2f" stroke-width="1.8" stroke-linecap="round"/></svg>';
+function speak(text, rate){
+  if(!("speechSynthesis" in window)){ toast("当前浏览器不支持语音朗读"); return; }
+  speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US"; u.rate = rate || 0.92;
+  var v = speechSynthesis.getVoices().filter(function(x){ return /^en[-_]/i.test(x.lang); })[0];
+  if(v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+function exHtml(x){
+  var re = new RegExp("\\b(" + x.w + "\\w*)", "i");
+  return esc(x.ex).replace(re, "<b>$1</b>");
+}
+function exBlank(x){
+  var re = new RegExp("\\b" + x.w + "\\w*", "i");
+  return esc(x.ex.replace(re, "______"));
+}
+
+/* ============ 状态与渲染 ============ */
+var cat = "cet4", mode = "card", query = "";
+var deck = [], deckLabel = "", cardIdx = 0, flipped = false;
+var quiz = null, listen = null, spell = null;
+var score = { quiz:{ok:0,total:0}, listen:{ok:0,total:0}, spell:{ok:0,total:0} };
+function book(){ return BOOKS.filter(function(b){ return b.id===cat; })[0]; }
+function resetDeck(){ deck = book().list.slice(); deckLabel = book().name + "词书"; cardIdx = 0; flipped = false; }
+
+function renderStats(){
+  var rec = dayRec(), n = Object.keys(rec.studied).length;
+  $("todayText").textContent = Math.min(n,GOAL) + " / " + GOAL + " 词";
+  $("todayBar").style.width = Math.min(100, n/GOAL*100) + "%";
+  $("todayHint").textContent = rec.checked ? "今日已打卡，明天继续" : (n >= GOAL ? "已学满，可以盖章打卡了" : "还差 " + (GOAL-n) + " 个词即可打卡");
+  var now = new Date();
+  $("dateText").textContent = (now.getMonth()+1) + "月" + now.getDate() + "日";
+  $("streakNum").textContent = streak();
+  $("knownNum").textContent = Object.keys(store.known).length;
+  var wn = Object.keys(store.wrong).length;
+  $("wrongNum").textContent = wn;
+  $("wrongTabN").textContent = wn ? "(" + wn + ")" : "";
+  var btn = $("checkinBtn");
+  btn.classList.toggle("done", !!rec.checked);
+  btn.innerHTML = rec.checked ? "已打卡<small>今日完成</small>" : "打卡<small>盖章签到</small>";
+}
+function renderCats(){
+  $("cats").innerHTML = BOOKS.map(function(b){
+    return '<button type="button" class="cat' + (b.id===cat?" on":"") + '" data-cat="' + b.id + '">' + b.name + "<small>" + b.list.length + " 词</small></button>";
+  }).join("");
+  Array.prototype.forEach.call($("cats").children, function(el){
+    el.onclick = function(){ cat = el.getAttribute("data-cat"); resetDeck(); quiz=listen=spell=null; renderCats(); render(); };
+  });
+}
+function renderModes(){
+  Array.prototype.forEach.call($("modes").children, function(el){
+    el.classList.toggle("on", el.getAttribute("data-mode")===mode && !query);
+    el.onclick = function(){ mode = el.getAttribute("data-mode"); query=""; $("searchInput").value=""; renderModes(); render(); };
+  });
+}
+function panelHead(title, right){
+  return '<div class="holes" aria-hidden="true"></div><div class="phead"><h2>' + title + '</h2><span class="pos">' + right + "</span></div>";
+}
+
+/* ---------- 闪卡 ---------- */
+function renderCard(){
+  if(!deck.length){ $("stage").innerHTML = '<section class="panel">' + panelHead("闪卡背词","") + '<div class="empty">这里还没有单词。</div></section>'; return; }
+  var x = deck[cardIdx], known = !!store.known[keyOf(x)], wrong = !!store.wrong[keyOf(x)];
+  var face = !flipped
+    ? '<div class="word">' + esc(x.w) + '<button type="button" class="speak" id="spk" aria-label="朗读单词">' + SPEAK_SVG + '</button></div>'
+      + '<div class="phon">/' + esc(x.phon) + '/</div>'
+      + '<div class="hint">点击卡片翻面看释义 · 空格翻面 · ← → 切换</div>'
+    : '<div class="word" style="font-size:clamp(34px,6vw,48px)">' + esc(x.w) + '<button type="button" class="speak" id="spk" aria-label="朗读单词">' + SPEAK_SVG + '</button></div>'
+      + '<div class="phon">/' + esc(x.phon) + '/</div>'
+      + '<div class="mean">' + esc(x.mean) + '</div>'
+      + '<p class="ex">' + exHtml(x) + '</p>'
+      + '<div class="hint">点击卡片翻回正面</div>';
+  $("stage").innerHTML = '<section class="panel">' + panelHead("闪卡背词 · " + deckLabel,
+      (cardIdx+1) + " / " + deck.length + (known ? " · 已掌握" : "") + (wrong ? " · 在错词本" : ""))
+    + '<div class="flip" id="flip" role="button" tabindex="0" aria-label="翻转闪卡">' + face + "</div>"
+    + '<div class="btns">'
+    + '<button type="button" class="btn" id="prev">← 上一个</button>'
+    + '<button type="button" class="btn bad" id="dontKnow">不认识</button>'
+    + '<button type="button" class="btn good" id="know">认识了</button>'
+    + '<button type="button" class="btn" id="next">下一个 →</button>'
+    + '<button type="button" class="btn" id="shuffleDeck">随机打乱</button>'
+    + (flipped ? '<button type="button" class="btn" id="spkEx">读例句</button>' : "")
+    + "</div></section>";
+  $("flip").onclick = function(){ flipped = !flipped; renderCard(); };
+  $("flip").onkeydown = function(e){ if(e.key==="Enter"){ flipped=!flipped; renderCard(); } };
+  $("spk").onclick = function(e){ e.stopPropagation(); speak(x.w); };
+  if($("spkEx")) $("spkEx").onclick = function(){ speak(x.ex, 0.95); };
+  $("prev").onclick = function(){ cardIdx = (cardIdx-1+deck.length)%deck.length; flipped=false; renderCard(); };
+  $("next").onclick = function(){ cardIdx = (cardIdx+1)%deck.length; flipped=false; renderCard(); };
+  $("shuffleDeck").onclick = function(){ deck = shuffle(deck); cardIdx=0; flipped=false; renderCard(); toast("已打乱顺序"); };
+  $("know").onclick = function(){
+    store.known[keyOf(x)] = 1; clearWrong(x); markStudied(x); save();
+    cardIdx = (cardIdx+1)%deck.length; flipped=false; renderCard();
+  };
+  $("dontKnow").onclick = function(){
+    delete store.known[keyOf(x)]; addWrong(x); markStudied(x); save();
+    flipped = true; renderCard(); toast("已加入错词本，先看一遍释义");
+  };
+}
+
+/* ---------- 四选一 / 听音（共用出题） ---------- */
+function newQuestion(){
+  var list = book().list;
+  var x = list[Math.floor(Math.random()*list.length)];
+  var others = shuffle(list.filter(function(y){ return y.w!==x.w && y.mean!==x.mean; })).slice(0,3);
+  return { x:x, opts:shuffle(others.concat([x])), answered:false, picked:null };
+}
+function renderChoice(kind){
+  var q = kind==="quiz" ? quiz : listen;
+  if(!q){ q = newQuestion(); if(kind==="quiz") quiz=q; else listen=q; }
+  var x = q.x, sc = score[kind];
+  var title = kind==="quiz" ? "四选一测验" : "听音辨义";
+  var head = kind==="quiz"
+    ? '<div class="word">' + esc(x.w) + '<button type="button" class="speak" id="spk" aria-label="朗读单词">' + SPEAK_SVG + '</button></div><div class="phon">/' + esc(x.phon) + '/</div><p class="ex">选出这个单词的正确释义</p>'
+    : '<div class="word" style="font-size:clamp(30px,6vw,44px)">听发音，选释义</div>'
+      + '<div class="btns" style="margin-top:14px"><button type="button" class="btn gold" id="play">▶ 播放发音</button>'
+      + '<button type="button" class="btn" id="playSlow">慢速播放</button></div>';
+  var opts = q.opts.map(function(o, i){
+    var cls = "opt";
+    if(q.answered && o.w===x.w) cls += " right";
+    else if(q.answered && q.picked===o.w) cls += " wrong";
+    return '<button type="button" class="' + cls + '" data-w="' + esc(o.w) + '"' + (q.answered?" disabled":"") + ">" + "ABCD"[i] + ". " + esc(o.mean) + "</button>";
+  }).join("");
+  var fb = "";
+  if(q.answered){
+    var ok = q.picked === x.w;
+    fb = '<div class="feedback ' + (ok?"ok":"no") + '">' + (ok ? "答对了！" : "答错了，已加入错词本。")
+      + " <b>" + esc(x.w) + "</b> /" + esc(x.phon) + "/ " + esc(x.mean) + "<br>" + exHtml(x) + "</div>"
+      + '<div class="btns"><button type="button" class="btn gold" id="nextQ">下一题 →</button>'
+      + '<button type="button" class="btn" id="spk2">再听一遍</button></div>';
+  }
+  $("stage").innerHTML = '<section class="panel">' + panelHead(title + " · " + book().name + "词书",
+      "本轮答对 " + sc.ok + " / " + sc.total + " 题")
+    + head + '<div class="opts">' + opts + "</div>" + fb + "</section>";
+  if($("spk")) $("spk").onclick = function(){ speak(x.w); };
+  if($("play")){ $("play").onclick = function(){ speak(x.w); }; $("playSlow").onclick = function(){ speak(x.w, 0.6); }; }
+  Array.prototype.forEach.call(document.querySelectorAll(".opt"), function(el){
+    el.onclick = function(){
+      if(q.answered) return;
+      q.answered = true; q.picked = el.getAttribute("data-w");
+      sc.total++; markStudied(x);
+      if(q.picked === x.w){ sc.ok++; store.known[keyOf(x)] = 1; clearWrong(x); }
+      else { addWrong(x); }
+      save(); renderChoice(kind);
+    };
+  });
+  if($("nextQ")) $("nextQ").onclick = function(){
+    if(kind==="quiz") quiz = newQuestion(); else listen = newQuestion();
+    renderChoice(kind);
+    if(kind==="listen") speak((listen).x.w);
+  };
+  if($("spk2")) $("spk2").onclick = function(){ speak(x.w); };
+}
+
+/* ---------- 拼写 ---------- */
+function newSpell(){
+  var list = book().list;
+  return { x:list[Math.floor(Math.random()*list.length)], tries:0, hint:0, done:false, ok:false, msg:"" };
+}
+function renderSpell(){
+  if(!spell) spell = newSpell();
+  var s = spell, x = s.x, sc = score.spell;
+  var letters = x.w.split("").map(function(c,i){ return i < s.hint ? c : "_"; }).join(" ");
+  $("stage").innerHTML = '<section class="panel">' + panelHead("拼写测试 · " + book().name + "词书",
+      "本轮拼对 " + sc.ok + " / " + sc.total + " 词")
+    + '<div class="mean" style="font-size:26px;margin-top:20px">' + esc(x.mean) + '</div>'
+    + '<div class="phon">/' + esc(x.phon) + '/</div>'
+    + '<p class="ex">' + exBlank(x) + "</p>"
+    + '<div class="letters">' + esc(letters) + "（" + x.w.length + " 个字母）</div>"
+    + '<div class="spellin"><input id="spellInput" type="text" placeholder="输入英文单词" autocomplete="off" autocapitalize="none" spellcheck="false"'
+    + (s.done ? " disabled" : "") + ' value="' + esc(s.value||"") + '">'
+    + '<button type="button" class="btn gold" id="spellGo"' + (s.done?" disabled":"") + ">提交</button></div>"
+    + (s.msg ? '<div class="feedback ' + (s.ok?"ok":"no") + '">' + s.msg + "</div>" : "")
+    + '<div class="btns">'
+    + '<button type="button" class="btn" id="spellSpeak">听发音</button>'
+    + '<button type="button" class="btn" id="spellHint"' + (s.done?" disabled":"") + ">提示一个字母</button>"
+    + (s.done ? '<button type="button" class="btn gold" id="spellNext">下一个 →</button>'
+              : '<button type="button" class="btn" id="spellGive">看答案</button><button type="button" class="btn" id="spellSkip">跳过</button>')
+    + "</div></section>";
+  var input = $("spellInput");
+  if(!s.done) input.focus();
+  function submit(){
+    var v = input.value.trim().toLowerCase();
+    if(!v){ toast("先输入单词"); return; }
+    s.value = v;
+    if(v === x.w.toLowerCase()){
+      s.done = true; s.ok = true; sc.total++; sc.ok++;
+      store.known[keyOf(x)] = 1; clearWrong(x); markStudied(x); save();
+      s.msg = "拼对了！<b>" + esc(x.w) + "</b> " + esc(x.mean) + "<br>" + exHtml(x);
+    } else {
+      s.tries++;
+      if(s.tries >= 2){
+        s.done = true; s.ok = false; sc.total++;
+        addWrong(x); markStudied(x); save();
+        s.msg = "正确答案是 <b>" + esc(x.w) + "</b> " + esc(x.mean) + "，已加入错词本。<br>" + exHtml(x);
+      } else {
+        s.msg = "不对，再想想（还剩 1 次机会）。";
+        s.hint = Math.max(s.hint, 1);
+      }
+    }
+    renderSpell();
+  }
+  $("spellGo").onclick = submit;
+  input.onkeydown = function(e){ if(e.key==="Enter" && !s.done) submit(); };
+  $("spellSpeak").onclick = function(){ speak(x.w); };
+  $("spellHint").onclick = function(){ if(s.hint < x.w.length-1){ s.hint++; s.value = input.value; renderSpell(); } };
+  if($("spellGive")) $("spellGive").onclick = function(){
+    s.done = true; s.ok = false; sc.total++; addWrong(x); markStudied(x); save();
+    s.msg = "答案是 <b>" + esc(x.w) + "</b> " + esc(x.mean) + "，已加入错词本。<br>" + exHtml(x);
+    renderSpell();
+  };
+  if($("spellSkip")) $("spellSkip").onclick = function(){ spell = newSpell(); renderSpell(); };
+  if($("spellNext")) $("spellNext").onclick = function(){ spell = newSpell(); renderSpell(); };
+}
+
+/* ---------- 词表 / 搜索 / 错词本 ---------- */
+function wordCard(x, extra){
+  var known = !!store.known[keyOf(x)], wrong = !!store.wrong[keyOf(x)];
+  var tag = extra || (known ? '<span class="tag known">已掌握</span>' : wrong ? '<span class="tag wrong">错词</span>' : '<span class="tag">' + esc(x.bookName) + "</span>");
+  return '<div class="wcard" role="button" tabindex="0" data-book="' + x.book + '" data-w="' + esc(x.w) + '">'
+    + '<div class="w"><span>' + esc(x.w) + "</span>" + tag + "</div>"
+    + '<div class="p">/' + esc(x.phon) + '/</div><div class="m">' + esc(x.mean) + "</div></div>";
+}
+function bindCards(container){
+  Array.prototype.forEach.call(container.querySelectorAll(".wcard"), function(el){
+    function go(){
+      cat = el.getAttribute("data-book"); resetDeck();
+      var w = el.getAttribute("data-w");
+      for(var i=0;i<deck.length;i++) if(deck[i].w===w) cardIdx=i;
+      flipped = true; mode = "card"; query = ""; $("searchInput").value = "";
+      renderCats(); renderModes(); render();
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+    el.onclick = go;
+    el.onkeydown = function(e){ if(e.key==="Enter") go(); };
+  });
+}
+function renderList(){
+  var b = book();
+  $("stage").innerHTML = '<section class="panel">' + panelHead(b.name + "词表", "共 " + b.list.length + " 词 · 点击单词看闪卡")
+    + '<div class="grid" id="grid">' + b.list.map(function(x){ return wordCard(x); }).join("") + "</div></section>";
+  bindCards($("grid"));
+}
+function renderSearch(){
+  var q = query.trim().toLowerCase();
+  var hits = ALL.filter(function(x){ return x.w.toLowerCase().indexOf(q) >= 0 || x.mean.indexOf(query.trim()) >= 0; }).slice(0, 60);
+  $("stage").innerHTML = '<section class="panel">' + panelHead("搜索结果", "找到 " + hits.length + " 个词")
+    + (hits.length ? '<div class="grid" id="grid">' + hits.map(function(x){ return wordCard(x, '<span class="tag">' + esc(x.bookName) + "</span>"); }).join("") + "</div>"
+                   : '<div class="empty">没有找到「' + esc(query) + '」。<br>换个拼写，或搜中文释义试试。</div>')
+    + "</section>";
+  if(hits.length) bindCards($("grid"));
+}
+var clearArm = false;
+function renderWrong(){
+  var items = Object.keys(store.wrong).map(function(k){ return store.wrong[k]; })
+    .sort(function(a,b){ return b.count - a.count; });
+  if(!items.length){
+    $("stage").innerHTML = '<section class="panel">' + panelHead("错词本","") 
+      + '<div class="empty">错词本是空的，干得漂亮。<br>背词、测验、拼写答错的词会自动收进这里。</div></section>';
+    return;
+  }
+  $("stage").innerHTML = '<section class="panel">' + panelHead("错词本", "共 " + items.length + " 个词 · 按出错次数排序")
+    + '<div class="btns" style="margin-top:16px"><button type="button" class="btn gold" id="reviewWrong">用闪卡复习错词</button>'
+    + '<button type="button" class="btn" id="clearWrong">' + (clearArm ? "确认清空全部错词？" : "清空错词本") + "</button></div>"
+    + '<div class="grid" id="grid">' + items.map(function(x){
+        return wordCard(x, '<span class="tag wrong">错 ' + x.count + " 次</span>");
+      }).join("") + "</div></section>";
+  bindCards($("grid"));
+  $("reviewWrong").onclick = function(){
+    deck = shuffle(items); deckLabel = "错词本复习"; cardIdx = 0; flipped = false; mode = "card";
+    renderModes(); render();
+  };
+  $("clearWrong").onclick = function(){
+    if(!clearArm){ clearArm = true; renderWrong(); setTimeout(function(){ clearArm=false; if(mode==="wrong"&&!query) renderWrong(); }, 3000); return; }
+    store.wrong = {}; clearArm = false; save(); renderStats(); renderWrong(); toast("错词本已清空");
+  };
+}
+function render(){
+  if(query.trim()){ renderSearch(); return; }
+  if(mode==="card") renderCard();
+  else if(mode==="quiz") renderChoice("quiz");
+  else if(mode==="listen") renderChoice("listen");
+  else if(mode==="spell") renderSpell();
+  else if(mode==="list") renderList();
+  else if(mode==="wrong") renderWrong();
+}
+
+/* ---------- 打卡 / 搜索 / 快捷键 ---------- */
+$("checkinBtn").onclick = function(){
+  var rec = dayRec(), n = Object.keys(rec.studied).length;
+  if(rec.checked){ toast("今天已经打过卡了"); return; }
+  if(n < GOAL){ toast("还差 " + (GOAL-n) + " 个词，学满 " + GOAL + " 个再来盖章"); return; }
+  rec.checked = true; save(); renderStats();
+  toast("打卡成功！连续打卡 " + streak() + " 天");
+};
+$("searchInput").addEventListener("input", function(e){ query = e.target.value; renderModes(); render(); });
+document.addEventListener("keydown", function(e){
+  if(mode!=="card" || query) return;
+  var t = e.target.tagName;
+  if(t==="INPUT" || t==="TEXTAREA") return;
+  if(e.key===" "){ e.preventDefault(); flipped=!flipped; renderCard(); }
+  else if(e.key==="ArrowRight"){ cardIdx=(cardIdx+1)%deck.length; flipped=false; renderCard(); }
+  else if(e.key==="ArrowLeft"){ cardIdx=(cardIdx-1+deck.length)%deck.length; flipped=false; renderCard(); }
+});
+resetDeck(); renderCats(); renderModes(); renderStats(); render();
+
+/* ============ 统一登录（Supabase，跨子域名 cookie） ============ */
+var SUPABASE_URL = "https://fhbbrhetptutemajtdxx.supabase.co";
+var SUPABASE_KEY = "sb_publishable_r9FZ7vBBRMABHw7zjDdjew_8XXw71d6";
+var cookieStorage = (function(){
+  function domain(){ return /(^|\.)dxsczsys\.com$/.test(location.hostname) ? "; domain=.dxsczsys.com" : ""; }
+  function attrs(maxAge){ return "; path=/; max-age=" + maxAge + "; samesite=lax" + domain() + (location.protocol==="https:" ? "; secure" : ""); }
+  function readAll(){
+    var map = {};
+    document.cookie.split(";").forEach(function(part){
+      var i = part.indexOf("=");
+      if(i > 0) map[part.slice(0,i).trim()] = part.slice(i+1).trim();
+    });
+    return map;
+  }
+  return {
+    getItem: function(key){
+      try{
+        var map = readAll(), n = parseInt(map[key+"__n"] || "0", 10);
+        if(n > 0){
+          var s = "";
+          for(var i=0;i<n;i++) s += map[key+"__"+i] || "";
+          return decodeURIComponent(s);
+        }
+      }catch(e){}
+      try{ return localStorage.getItem(key); }catch(e){ return null; }
+    },
+    setItem: function(key, value){
+      try{
+        var enc = encodeURIComponent(value), size = 2600, n = Math.ceil(enc.length/size) || 1;
+        for(var i=0;i<n;i++) document.cookie = key+"__"+i+"="+enc.slice(i*size,(i+1)*size)+attrs(60*60*24*365);
+        document.cookie = key+"__n="+n+attrs(60*60*24*365);
+        if(readAll()[key+"__n"]) return;
+      }catch(e){}
+      try{ localStorage.setItem(key, value); }catch(e){}
+    },
+    removeItem: function(key){
+      try{
+        var map = readAll(), n = parseInt(map[key+"__n"] || "0", 10);
+        for(var i=0;i<n;i++) document.cookie = key+"__"+i+"="+attrs(0);
+        document.cookie = key+"__n="+attrs(0);
+      }catch(e){}
+      try{ localStorage.removeItem(key); }catch(e){}
+    }
+  };
+})();
+
+var sb = null, currentUser = null;
+if(window.supabase && window.supabase.createClient){
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: { storage: cookieStorage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "implicit" }
+  });
+  /* 访问统计：page_view，target_id=word */
+  try{ sb.from("page_view").insert({ target_id: "word" }).then(function(){}, function(){}); }catch(e){}
+}
+
+function authMsg(text, ok){
+  var m = $("authMsg");
+  m.textContent = text;
+  m.className = "msg show " + (ok ? "ok" : "err");
+}
+function openAuth(showNewPass){
+  $("authMask").classList.add("open");
+  $("authMain").style.display = showNewPass ? "none" : "";
+  $("authNewPass").style.display = showNewPass ? "" : "none";
+  $("authTitle").textContent = showNewPass ? "设置新密码" : "统一登录";
+  if(!showNewPass) $("authMsg").className = "msg";
+}
+function closeAuth(){ $("authMask").classList.remove("open"); }
+$("authClose").onclick = closeAuth;
+$("authMask").addEventListener("click", function(e){ if(e.target === this) closeAuth(); });
+
+function renderAuth(){
+  var area = $("authArea");
+  if(currentUser){
+    var email = currentUser.email || "已登录";
+    area.innerHTML = '<span class="userchip"><span class="avatar">' + esc(email.charAt(0).toUpperCase()) + "</span>"
+      + '<span title="' + esc(email) + '">' + esc(email.length > 18 ? email.slice(0,17) + "…" : email) + "</span></span> "
+      + '<button type="button" class="hbtn" id="changePassBtn">改密码</button> '
+      + '<button type="button" class="hbtn" id="logoutBtn">退出</button>';
+    $("logoutBtn").onclick = function(){ if(sb) sb.auth.signOut(); };
+    $("changePassBtn").onclick = function(){ sendPasswordEmail(currentUser.email); };
+  } else {
+    area.innerHTML = '<button type="button" class="hbtn solid" id="loginBtn">登录 / 注册</button>';
+    $("loginBtn").onclick = function(){ openAuth(false); };
+  }
+}
+function redirectUrl(){ return location.origin + location.pathname; }
+function needSb(){ if(!sb){ authMsg("登录服务加载失败，请检查网络后刷新页面。", false); return true; } return false; }
+function emailVal(){ return $("email").value.trim(); }
+function busy(btn, on, label){ btn.disabled = on; if(label) btn.textContent = label; }
+
+/* 改密码：先发邮箱验证，点邮件链接回来后才允许输入新密码 */
+function sendPasswordEmail(email){
+  if(needSb()) return;
+  if(!email){ openAuth(false); authMsg("请先填写邮箱，我们会发送一封验证邮件，点开链接后才能设置新密码。", false); return; }
+  sb.auth.resetPasswordForEmail(email, { redirectTo: redirectUrl() }).then(function(res){
+    openAuth(false);
+    if(res.error) authMsg("发送失败：" + res.error.message, false);
+    else authMsg("验证邮件已发送到 " + email + "。请点开邮件里的链接，回到本站后即可输入新密码；未通过邮箱验证不能改密码。", true);
+  });
+}
+$("doReset").onclick = function(){ sendPasswordEmail(emailVal() || (currentUser && currentUser.email)); };
+
+$("doLogin").onclick = function(){
+  if(needSb()) return;
+  var btn = this; busy(btn, true, "登录中…");
+  sb.auth.signInWithPassword({ email: emailVal(), password: $("password").value }).then(function(res){
+    busy(btn, false, "登录");
+    if(res.error) authMsg("登录失败：" + res.error.message + "（没设过密码的账号可用下方邮箱链接登录，再设置密码）", false);
+    else { closeAuth(); toast("登录成功"); }
+  });
+};
+$("doRegister").onclick = function(){
+  if(needSb()) return;
+  var btn = this; busy(btn, true, "注册中…");
+  sb.auth.signUp({ email: emailVal(), password: $("password").value, options: { emailRedirectTo: redirectUrl() } }).then(function(res){
+    busy(btn, false, "注册新账号");
+    if(res.error) authMsg("注册失败：" + res.error.message, false);
+    else if(res.data && res.data.session){ closeAuth(); toast("注册并登录成功"); }
+    else authMsg("注册成功，验证邮件已发送到 " + emailVal() + "，点开链接完成验证后即可登录。", true);
+  });
+};
+$("doMagic").onclick = function(){
+  if(needSb()) return;
+  if(!emailVal()){ authMsg("请先填写邮箱。", false); return; }
+  sb.auth.signInWithOtp({ email: emailVal(), options: { emailRedirectTo: redirectUrl() } }).then(function(res){
+    if(res.error) authMsg("发送失败：" + res.error.message, false);
+    else authMsg("登录链接已发送到 " + emailVal() + "，请在常用浏览器里打开链接（长按复制到浏览器地址栏），不要在邮件 App 内置浏览器里点。", true);
+  });
+};
+$("doSetPassword").onclick = function(){
+  if(needSb()) return;
+  var p1 = $("newPassword").value, p2 = $("newPassword2").value;
+  if(p1.length < 6){ authMsg("新密码至少 6 位。", false); return; }
+  if(p1 !== p2){ authMsg("两次输入的新密码不一致。", false); return; }
+  var btn = this; busy(btn, true, "保存中…");
+  sb.auth.updateUser({ password: p1 }).then(function(res){
+    busy(btn, false, "保存新密码");
+    if(res.error) authMsg("保存失败：" + res.error.message, false);
+    else { closeAuth(); toast("新密码已保存，以后可用邮箱+密码登录"); }
+  });
+};
+
+if(sb){
+  sb.auth.onAuthStateChange(function(event, session){
+    currentUser = session ? session.user : null;
+    renderAuth();
+    if(event === "PASSWORD_RECOVERY") openAuth(true);
+  });
+  sb.auth.getSession().then(function(res){
+    currentUser = res.data && res.data.session ? res.data.session.user : null;
+    renderAuth();
+    if(/type=recovery/.test(location.hash)) openAuth(true);
+  });
+}
+renderAuth();
+</script>
+</body>
+</html>
