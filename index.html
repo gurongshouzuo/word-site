@@ -595,7 +595,24 @@ html body.glass.unified[data-site=tupu]>header.topbar:first-of-type{backdrop-fil
 html body.glass.unified[data-site=tupu]>header #nav{background:#16223af5!important;backdrop-filter:blur(20px)}
 html body.glass.unified[data-site=tupu]>header #nav button.on{background:#fff!important;color:#0a5cbd!important}
 }
-</style></head>
+</style><style id="dx-apple-glass">
+/* 与主站统一：玻璃拟态 Apple 风交互层（仅样式，不改功能） */
+:root{--dx-ease:cubic-bezier(.28,.11,.32,1);--dx-frost:blur(22px) saturate(160%);--dx-blue:#0071e3}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2{letter-spacing:-.02em}
+button,.btn,input,select,textarea{font-family:inherit}
+.btn,.pill-btn{border-radius:999px!important;transition:transform .25s var(--dx-ease),box-shadow .25s var(--dx-ease),background .2s ease,opacity .2s ease!important}
+button{transition:transform .25s var(--dx-ease),background .2s ease,opacity .2s ease}
+button:active,.btn:active,.pill-btn:active{transform:scale(.97)}
+input,select,textarea{border-radius:14px}
+.panel,.card{border-radius:20px}
+.topbar{background:rgba(10,28,58,.78)!important;-webkit-backdrop-filter:var(--dx-frost);backdrop-filter:var(--dx-frost);border-bottom:1px solid rgba(255,255,255,.14)!important;box-shadow:0 8px 28px -18px rgba(5,20,45,.55)!important}
+:focus-visible{outline:2px solid var(--dx-blue);outline-offset:2px}
+::selection{background:rgba(0,113,227,.28)}
+@media (hover:hover){.btn:hover,.pill-btn:hover{transform:translateY(-1px)}a.card:hover,button.card:hover{transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){button,.btn,.pill-btn{transition:none!important}button:active,.btn:active{transform:none}}
+</style>
+</head>
 <body data-site="word" class="glass unified light">
 <header>
   <div class="hbar">
