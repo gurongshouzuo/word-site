@@ -251,6 +251,29 @@ footer a{color:var(--gold);text-decoration:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+
+<style>
+@media screen{
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #2580ed!important;outline-offset:3px;box-shadow:0 0 0 3px white!important}
+:where(button,a,label,select){touch-action:manipulation}
+:where(h2,h3,[id]):target{scroll-margin-top:88px}
+@media(max-width:680px){
+body input:not([type=range],[type=checkbox],[type=radio],[type=file],[type=color]),body textarea,body select{font-size:16px!important}
+:where(button,select,input[type=search]){min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){
+html,body{scroll-behavior:auto!important}
+*,*::before,*::after{transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+}
+</style>
+<script>
+function catalogMatch(query,text){
+ const norm=value=>String(value).normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+ const source=norm(text);
+ return query.trim().split(/\s+/).every(term=>source.includes(norm(term)));
+}
+</script>
 </head>
 <body>
 <header>
@@ -303,7 +326,7 @@ footer a{color:var(--gold);text-decoration:none}
     </div>
     <label class="search">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e3b959" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="searchInput" type="search" placeholder="搜索单词或中文释义，如 abandon / 放弃" autocomplete="off">
+      <input id="searchInput" aria-label="搜索英文单词或中文释义" type="search" placeholder="搜索单词或中文释义，如 abandon / 放弃" autocomplete="off">
     </label>
   </div>
 
@@ -1148,8 +1171,11 @@ function renderList(){
 }
 function renderSearch(){
   var q = query.trim().toLowerCase();
-  var hits = ALL.filter(function(x){ return x.w.toLowerCase().indexOf(q) >= 0 || x.mean.indexOf(query.trim()) >= 0; }).slice(0, 60);
-  $("stage").innerHTML = '<section class="panel">' + panelHead("搜索结果", "找到 " + hits.length + " 个词")
+  var hits = ALL.filter(function(x){ return catalogMatch(q,x.w+' '+x.mean); });
+  function rank(x){var w=x.w.toLowerCase();return w===q?0:w.startsWith(q)?1:2}
+  hits.sort((a,b)=>rank(a)-rank(b));
+  var total=hits.length;hits=hits.slice(0,60);
+  $("stage").innerHTML = '<section class="panel">' + panelHead("搜索结果", "找到 " + total + " 个词"+(total>60?"，显示前 60 个":""))
     + (hits.length ? '<div class="grid" id="grid">' + hits.map(function(x){ return wordCard(x, '<span class="tag">' + esc(x.bookName) + "</span>"); }).join("") + "</div>"
                    : '<div class="empty">没有找到「' + esc(query) + '」。<br>换个拼写，或搜中文释义试试。</div>')
     + "</section>";
