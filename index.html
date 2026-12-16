@@ -274,6 +274,35 @@ function catalogMatch(query,text){
  return query.trim().split(/\s+/).every(term=>source.includes(norm(term)));
 }
 </script>
+<style>
+@media screen{
+:root{--ui:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;--sky:#a1f3e5;--marine:#132f59}
+body,h1,h2,h3,h4,.brand,button,input,textarea,select{font-family:var(--ui)}
+body{-webkit-font-smoothing:antialiased}
+h1,h2,h3{text-wrap:balance}p{overflow-wrap:anywhere}
+button:not(:disabled),a[href]{cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+a,button{-webkit-tap-highlight-color:#58c7cd28}
+header.topbar{box-shadow:0 2px 16px #051b4012}
+input[type=search]:focus{outline:3px solid #5ba5ff66;outline-offset:2px}
+}
+@media screen{
+.hero h1,.hero-grid h1,main h1{font-family:var(--ui);letter-spacing:-.025em;line-height:1.28}
+.hero p{line-height:1.75}
+#toolGrid .card,#grid .card,#subjGrid .subj,.nav-grid a,.proto-tabs button,.feed .post{background:#fff;border:1px solid #d9e3f1;border-radius:16px;box-shadow:0 3px 12px #0c316409;color:#122e55;transition:transform .18s,border-color .18s}
+#toolGrid .card:before,#toolGrid .card:after{display:none}
+#toolGrid .card h3,#grid .card h3,.sec-head h2,.section-head h2{font-family:var(--ui);line-height:1.4;letter-spacing:0}
+#toolGrid .card p,#grid .card p{line-height:1.68;color:#536781;font-size:14px}
+#toolGrid,#grid,.subj-grid{gap:14px}
+#toolSearch,#homeSearch,#gSearch,.search-row input[type=search]{border-radius:12px;min-height:46px;padding:10px 14px;border:1px solid #bdcfeb;background:white;color:#1a345c;width:100%;min-width:0}
+#protoTabs button[aria-selected=true],#protoTabs button.on{background:#143964;color:white}
+#stage>.panel,.hero[aria-label="今日进度"]{background:#f9fbff;border:1px solid #dae6f7;border-radius:18px;box-shadow:0 6px 24px #091f4414}
+#stage>.panel:before,#stage>.panel:after,.hero[aria-label="今日进度"]:before,.hero[aria-label="今日进度"]:after{display:none}
+@media(hover:hover){:is(#toolGrid .card,#grid .card,#subjGrid .subj,.nav-grid a,.proto-tabs button):hover{border-color:#76a2e0;transform:translateY(-2px)}}
+@media(max-width:620px){#toolGrid,#grid,.subj-grid{gap:10px}#toolGrid .card p,#grid .card p{font-size:13px}.hero h1{font-size:clamp(23px,6vw,29px)}}
+}
+
+</style>
 </head>
 <body>
 <header>
