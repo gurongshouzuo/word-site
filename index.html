@@ -1201,7 +1201,7 @@ html body.glass.unified[data-site="shijuan"][data-site] > header:first-of-type n
  html body.glass.unified[data-site="word"][data-site] #cats button{min-height:37px!important;padding:5px 8px!important}
  html body.glass.unified[data-site="word"][data-site] #cats{gap:5px!important}
 }
-</style></head>
+</style><link rel="manifest" href="./app.webmanifest"><link rel="apple-touch-icon" href="./icon192.png"><link rel="stylesheet" href="./ui.css"><script defer src="./app.js"></script></head>
 <body data-site="word" class="glass unified light">
 <header>
   <div class="hbar">
@@ -1257,7 +1257,7 @@ html body.glass.unified[data-site="shijuan"][data-site] > header:first-of-type n
     </label>
   </div>
 
-  <main id="stage"></main><main id="research" hidden></main>
+  <button type="button" class="btn" id="dxDue" hidden></button><main id="stage"></main><main id="research" hidden></main>
 
   <footer>
     单词实验室 · word.dxsczsys.com<br><details><summary>词库来源与使用说明</summary><pre style="white-space:pre-wrap;text-align:left">例句来源包括自编例句、Tatoeba（按句标注作者及原文链接，CC BY 2.0 FR，https://creativecommons.org/licenses/by/2.0/fr/ ）以及 Princeton WordNet 3.0（部分例句调整首字母和标点）。部分音标参考 ipa-dict 英式词库。词义请结合上下文。
@@ -1902,7 +1902,8 @@ BOOKS.forEach(function(b){ ALL = ALL.concat(b.list); });
 const cachedWords=new Map(ALL.map(x=>[keyOf(x),x]));var GOAL = 20, LS_KEY = "wordlab.v1";
 var store = { known:{}, wrong:{}, days:{} };
 try { var saved = JSON.parse(localStorage.getItem(LS_KEY) || "null"); if (saved) store = saved; } catch(e){}
-function save(){ try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch(e){toast("浏览器无法保存，关闭前请导出生词。")} }
+window.dxSummary=()=>[Object.keys(store.known||{}).length,Object.keys(store.wrong||{}).length];
+ function save(){window.dxStats?.(window.dxSummary()); try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch(e){toast("浏览器无法保存，关闭前请导出生词。")} }
 function keyOf(x){ return x.book + ":" + x.w; }
 function todayStr(d){ d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
 function dayRec(){ var t = todayStr(); if(!store.days[t]) store.days[t] = { studied:{}, checked:false }; return store.days[t]; }
@@ -1952,7 +1953,23 @@ var score = { quiz:{ok:0,total:0}, listen:{ok:0,total:0}, spell:{ok:0,total:0} }
 function book(){ return BOOKS.filter(function(b){ return b.id===cat; })[0]; }
 function resetDeck(){ deck = book().list.slice(); deckLabel = book().name + "词书"; cardIdx = Math.max(0,deck.findIndex(x=>x.w===store.positions?.[cat])); flipped = false; }
 
-function renderStats(){
+store.schedule=store.schedule||{};
+function planReview(x,ok){
+ const id=keyOf(x),r=store.schedule[id],now=Date.now();
+ if(ok&&r?.next>now&&r.level>=0)return;
+ const level=ok?Math.min(5,(r?.level??-1)+1):-1;
+ const d=new Date();if(ok)d.setDate(d.getDate()+[1,3,7,14,30,60][level]);else d.setMinutes(d.getMinutes()+10);
+ store.schedule[id]={level,next:d.getTime()};
+}
+function dueWords(){return book().list.filter(x=>store.schedule[keyOf(x)]?.next<=Date.now())}
+function updateDue(){
+ const b=$('dxDue');if(!b)return;
+ const count=dueWords().length;b.hidden=!count;b.textContent='复习到期单词 · '+count;
+ b.onclick=()=>{deck=dueWords();if(!deck.length)return;deckLabel='到期复习';cardIdx=0;flipped=false;mode='card';query=$('searchInput').value='';renderModes();render();$('stage').scrollIntoView({block:'start'})}
+}
+setInterval(()=>{if(!document.hidden)updateDue()},60000);
+
+function renderStats(){updateDue();
   var rec = dayRec(), n = Object.keys(rec.studied).length;
   $("todayText").textContent = Math.min(n,GOAL) + " / " + GOAL + " 词";
   $("todayBar").style.width = Math.min(100, n/GOAL*100) + "%";
@@ -1969,14 +1986,14 @@ function renderStats(){
   btn.innerHTML = rec.checked ? "已打卡<small>今日完成</small>" : "打卡<small>盖章签到</small>";
 }
 function scrollStage(){ var st=$("stage"); if(st) st.scrollIntoView({behavior:"smooth",block:"start"}); }
-function renderCats(){
+function renderCats(){updateDue();
   $("cats").innerHTML = BOOKS.map(function(b){
     if(b.id==='research')return '<button type="button" class="cat" data-cat="research">科研英语 <small>摘要精读 · 粘贴查词 · 复习 →</small></button>';
     return '<button type="button" class="cat' + (b.id===cat?" on":"") + '" aria-pressed="' + (b.id===cat) + '" data-cat="' + b.id + '">' + b.name + "<small>" + b.list.length + " 词</small></button>";
   }).join("");
   Array.prototype.forEach.call($("cats").children, function(el){
     el.onclick = function(){ if(el.dataset.cat==='research'){location.hash='research';return}
- cat=el.dataset.cat; store.lastBook=cat;save();for(const v of Object.values(score)){v.ok=v.total=0} query=$("searchInput").value="";if(mode==='wrong')mode='card';renderModes(); resetDeck(); quiz=listen=spell=null; renderCats(); render(); if(window.innerWidth<=860) scrollStage(); };
+ cat=el.dataset.cat;window.dxVisit?.(cat); store.lastBook=cat;save();for(const v of Object.values(score)){v.ok=v.total=0} query=$("searchInput").value="";if(mode==='wrong')mode='card';renderModes(); resetDeck(); quiz=listen=spell=null; renderCats(); render(); if(window.innerWidth<=860) scrollStage(); };
   });
 }
 function renderModes(){
@@ -2039,11 +2056,12 @@ function renderCard(){
   $("prev").onclick = function(){ cardIdx = (cardIdx-1+deck.length)%deck.length; flipped=false; renderCard(); };
   $("next").onclick = function(){ cardIdx = (cardIdx+1)%deck.length; flipped=false; renderCard(); };
   $("shuffleDeck").onclick = function(){ deck = shuffle(deck); cardIdx=0; flipped=false; renderCard(); toast("已打乱顺序"); };
-  $("know").onclick = function(){
+  $("know").onclick = function(){planReview(x,true);
     store.known[keyOf(x)] = 1; clearWrong(x); markStudied(x); save();
+    if(deckLabel==='到期复习'){deck.splice(cardIdx,1);if(!deck.length){resetDeck();toast('本轮复习完成')}else cardIdx%=deck.length;flipped=false;renderCard();return}
     cardIdx = (cardIdx+1)%deck.length; flipped=false; renderCard();
   };
-  $("dontKnow").onclick = function(){
+  $("dontKnow").onclick = function(){planReview(x,false);
     delete store.known[keyOf(x)]; addWrong(x); markStudied(x); save();
     flipped = true; renderCard(); toast("已加入错词本，先看一遍释义");
   };
