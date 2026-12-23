@@ -3214,5 +3214,11 @@ html body.glass.glass[class] :is(.topbar,.uniHero) .btn.btn-gold,html body.mainp
 @media(max-width:600px){html body.glass.glass[class] .uniHero.uniHero{border-radius:18px!important;margin-block:16px 24px!important}
 html body.glass.glass[class] :is(.uniHero,#homeHero) input{font-size:16px!important}}
 @media(prefers-reduced-motion:reduce){.topbar *,.uniHero *,#deck *{transition:none!important;animation:none!important}}
+</style><style>
+/* contrast fix 20261224 */
+button:not(.on):not(.active):not([aria-selected=true]),.chip:not(.on),label,legend,.hint,.sub,.sec-sub,p,span,small{color:#1d1d1f!important}
+button.on,button.active,[aria-selected=true]{color:#ffd60a!important}
+input,select,textarea{color:#1d1d1f!important;background:#fff!important}
+input::placeholder{color:#555!important;opacity:1}
 </style></body>
 </html>

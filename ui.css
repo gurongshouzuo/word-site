@@ -54,3 +54,9 @@ html body #dlg .dxRetry.right{background:#dbf6e6!important;color:#145738!importa
 html body #dlg .dxRetry.wrong{background:#ffe5e4!important;color:#912a1d!important}
 html body.glass.mainpage #top #homeHero #searchBox #projSearch:focus{box-shadow:none!important;outline:none!important}
 @media(max-width:360px){html body.mainpage .topbar .brand-mark{width:26px!important;height:26px!important}html body.mainpage .topbar .brand{gap:4px!important}}
+
+/* contrast fix 20261224 */
+button:not(.on):not(.active):not([aria-selected=true]),.chip:not(.on),label,legend,.hint,.sub,.sec-sub,p,span,small{color:#1d1d1f!important}
+button.on,button.active,[aria-selected=true]{color:#ffd60a!important}
+input,select,textarea{color:#1d1d1f!important;background:#fff!important}
+input::placeholder{color:#555!important;opacity:1}
