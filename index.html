@@ -1222,7 +1222,7 @@ html body.glass.unified[data-site="shijuan"][data-site] > header:first-of-type n
         <div class="kicker">WORD LAB · 实验记录本</div>
         <button type="button" id="uniToggle" aria-haspopup="dialog" aria-label="切换站点，当前单词实验室"><b>02</b>单词实验室<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 5 5-5"/></svg></button><h1>今天，背几个单词？</h1>
       </div>
-      <p class="picker-sub">选词书 → 选学习模式 → 开始练习。科研英语也可读摘要、查词。</p>
+      <p class="picker-sub">选择词书和学习模式。</p>
     </div>
     <nav class="cats" id="cats" aria-label="词书分类"></nav>
   </section>
@@ -3169,5 +3169,32 @@ if(s==='net')fold(document.querySelector('.layer-card'),'TCP/IP 四层速查');
 if(s==='onebox'){const why=document.querySelector('.why');if(why){const section=why.closest('section');fold(section,'关于工具箱与本地文件隐私')}}
 if(s==='sim'){const trails=document.getElementById('trails');const title=document.querySelector('.trailTitle');if(trails&&title){const d=document.createElement('details');d.className='au-fold';const sum=document.createElement('summary');sum.textContent='按主题连续探索';title.before(d);d.append(sum,title,trails);title.style.display='none';}}
 if(s==='word'){const nav=document.getElementById('cats');if(nav){let label=document.createElement('span');label.className='au-work-label';label.textContent='01  选择词书';nav.before(label)}const modes=document.getElementById('modes');if(modes){let label=document.createElement('span');label.className='au-work-label';label.textContent='02  选择练习方式';modes.before(label)}}
-})();</script></body>
+})();</script><style id="dx-layout">
+html body.glass.unified[data-site] #uniToggle>b:first-child,
+html body.glass.unified[data-site] .uniHero :is(.labcode,.stamp,.kicker,.hero-meta),
+html body.glass.unified[data-site] .s-core-nav,
+html body.glass.unified[data-site] .au-ops-fold,
+html body.glass.unified[data-site] #dx-ops-20261216{display:none!important}
+html body.glass.unified[data-site] #uniToggle{min-height:40px!important}
+html body.glass.unified[data-site] #site-policy{margin:0 auto!important;padding:12px!important}
+html body.glass.unified[data-site] .uniHero.uniHero{margin-block:16px 20px!important;min-height:0!important}
+html body.glass.unified[data-site] .uniHero h1{margin-block:12px!important}
+
+html body.glass.glass{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif!important;-webkit-font-smoothing:antialiased}
+html body.glass :is(a,button,input):focus-visible{outline:3px solid #0071e3!important;outline-offset:3px}
+html body.glass:is(.mainpage,.light,.dark).glass{--paper:#f5f5f7;--panel:#fff;--ink:#1d1d1f;--muted:#595960;--blue:#0066cc}
+html body.glass.dark.dark{--paper:#000;--panel:#1c1c1e;--ink:#f5f5f7;--muted:#c7c7cc;--blue:#79baff}
+html body.glass.glass:is(.mainpage,.unified)[class]{background:var(--paper)!important}
+html body.glass.glass[class] .topbar.topbar,html body.glass.glass[class] .uniHero.uniHero{
+background:var(--panel)!important;border:0!important;box-shadow:none!important;color:var(--ink)!important}
+html body.glass.glass[class] .topbar.topbar{background:color-mix(in srgb,var(--panel) 84%,transparent)!important;backdrop-filter:blur(20px) saturate(160%)!important;box-shadow:0 1px 0 #8882!important}
+html body.glass.glass[class] .uniHero.uniHero{border-radius:24px!important;margin-block:24px 32px!important}
+html body.glass.glass[class] :is(.uniHero,h1,.topbar)::before,html body.glass.glass[class] .uniHero::after{background:none!important}
+html body.glass.glass[class] :is(.uniHero,#homeHero) h1{background:none!important;color:var(--ink)!important;-webkit-text-fill-color:currentColor!important;letter-spacing:-.035em!important;font-weight:700!important;line-height:1.15!important;text-shadow:none!important}
+html body.glass.glass[class] :is(.uniHero .claim,#homeHero p){color:var(--muted)!important;line-height:1.55!important}
+html body.glass.glass[class] :is(.topbar,.uniHero) .btn.btn-gold,html body.mainpage #homeHero #searchBox #findGo{background:#0071e3!important;color:white!important;box-shadow:none!important;border:0!important;border-radius:999px!important}
+@media(max-width:600px){html body.glass.glass[class] .uniHero.uniHero{border-radius:18px!important;margin-block:16px 24px!important}
+html body.glass.glass[class] :is(.uniHero,#homeHero) input{font-size:16px!important}}
+@media(prefers-reduced-motion:reduce){.topbar *,.uniHero *,#deck *{transition:none!important;animation:none!important}}
+</style></body>
 </html>
