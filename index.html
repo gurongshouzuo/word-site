@@ -1353,6 +1353,19 @@ body:not(#lg-a):not(#lg-b) *:not(code):not(pre):not(kbd):not(.mono):not(svg):not
     -webkit-backdrop-filter:none;backdrop-filter:none}
   body:not(#lg-a):not(#lg-b) :is(h1,h2,h3,h4,p,li,td,th,label,small,a){color:#000!important;text-shadow:none}
 }
+/* 对比度修复 word：模式 pills / 今日进度 / flashcard 深玻璃底白字 */
+body:not(#lg-a):not(#lg-b) #modes{background:rgba(24,16,38,.72)!important;border:1px solid var(--lg-line)!important;border-radius:999px!important}
+body:not(#lg-a):not(#lg-b) #modes .mode{background:linear-gradient(145deg,rgba(255,240,243,.18),rgba(255,240,243,.07))!important;color:#FFF7F9!important;border:1px solid rgba(255,240,243,.28)!important}
+body:not(#lg-a):not(#lg-b) #modes .mode.on{background:linear-gradient(100deg,#F09BB0,#C86DD7 55%,#7B6DFF)!important;color:#FFF7F9!important;border-color:rgba(255,255,255,.45)!important}
+body:not(#lg-a):not(#lg-b) .hero[aria-label="今日进度"],body:not(#lg-a):not(#lg-b) #stage>.panel,body:not(#lg-a):not(#lg-b) #stage .panel{background:linear-gradient(145deg,rgba(52,34,78,.92),rgba(28,18,46,.92))!important;border:1px solid var(--lg-line)!important;color:#FFF7F9!important;box-shadow:var(--lg-shadow)!important}
+body:not(#lg-a):not(#lg-b) .hero[aria-label="今日进度"] *,body:not(#lg-a):not(#lg-b) #stage .panel *{color:#FFF0F3!important}
+body:not(#lg-a):not(#lg-b) .hero[aria-label="今日进度"] :is(small,.sub,.muted),body:not(#lg-a):not(#lg-b) #stage .panel :is(small,.sub,.muted,.hint){color:#E4D6EA!important}
+body:not(#lg-a):not(#lg-b) .hero .stat,body:not(#lg-a):not(#lg-b) .stats .stat{background:rgba(255,240,243,.10)!important;border:1px solid rgba(255,240,243,.22)!important;color:#FFF7F9!important}
+body:not(#lg-a):not(#lg-b) .progress{background:rgba(255,240,243,.08)!important;border:1px solid rgba(255,240,243,.22)!important;border-radius:16px!important}
+body:not(#lg-a):not(#lg-b) .progress .bar{background:rgba(255,240,243,.18)!important}
+body:not(#lg-a):not(#lg-b) #todayBar{background:linear-gradient(90deg,#F09BB0,#C86DD7,#7B6DFF)!important}body:not(#lg-a):not(#lg-b) .hero[aria-label="今日进度"],body:not(#lg-a):not(#lg-b) #stage .panel{background-color:#241735!important}
+
+
 </style>
 </head>
 <body data-site="word" class="glass unified light">
