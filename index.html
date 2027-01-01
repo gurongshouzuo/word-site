@@ -1366,6 +1366,63 @@ body:not(#lg-a):not(#lg-b) .progress .bar{background:rgba(255,240,243,.18)!impor
 body:not(#lg-a):not(#lg-b) #todayBar{background:linear-gradient(90deg,#F09BB0,#C86DD7,#7B6DFF)!important}body:not(#lg-a):not(#lg-b) .hero[aria-label="今日进度"],body:not(#lg-a):not(#lg-b) #stage .panel{background-color:#241735!important}
 
 
+/* 对比度修复2：切换站点菜单深紫玻璃底白字 */
+body:not(#lg-a):not(#lg-b) #uniMenu{background:linear-gradient(150deg,rgba(52,34,78,.96),rgba(24,16,40,.96))!important;background-color:#241735!important;border:1px solid rgba(255,240,243,.35)!important;color:#FFF7F9!important;box-shadow:0 25px 80px rgba(0,0,0,.55)!important}
+body:not(#lg-a):not(#lg-b) #uniMenu *{color:#FFF7F9!important}
+body:not(#lg-a):not(#lg-b) #uniMenu nav a{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,240,243,.22)!important;color:#FFF7F9!important}
+body:not(#lg-a):not(#lg-b) #uniMenu nav a b{color:#F5B8C9!important;opacity:1!important}
+body:not(#lg-a):not(#lg-b) #uniMenu nav a:is(:hover,[aria-current]){background:linear-gradient(100deg,#C86DD7,#7B6DFF)!important;color:#fff!important}
+body:not(#lg-a):not(#lg-b) #uniMenu nav a:is(:hover,[aria-current]) *{color:#fff!important}
+body:not(#lg-a):not(#lg-b) #uniMenu button{background:rgba(255,255,255,.12)!important;color:#FFF7F9!important}
+
+
+/* 强制深色修复 2027-01-01：系统浅色/body.light/data-theme=light 也不许盖掉液态玻璃。
+   液态层在 head，后置 body 样式（dx-design/dx-v3/paris/dx-final-dark 等）会后发覆盖，
+   故用多 ID :not() 提权 + !important，并限定 screen 保留打印白纸。 */
+@media screen{
+html:not(#lg0):not(#lg1):not(#lg2){color-scheme:dark!important;background:#14101B!important;
+ --paper:#1B1426!important;--paper-2:#221832!important;--paper2:#221832!important;--paper3:#2A1E3E!important;
+ --surface:rgba(255,240,243,.08)!important;--card:rgba(255,240,243,.08)!important;--panel:rgba(255,240,243,.08)!important;
+ --ink:#FFF0F3!important;--ink-2:#E4D6EA!important;--ink-3:#B7A6C4!important;--muted:#C9B8D4!important;
+ --line:rgba(255,240,243,.18)!important;--line-strong:rgba(255,240,243,.34)!important;
+ --bg:#14101B!important;--bg2:#1B1426!important;--apple-bg:#14101B!important;--apple-surface:rgba(255,240,243,.08)!important;
+ --apple-card:rgba(255,240,243,.08)!important;--apple-text:#FFF0F3!important;--apple-secondary:#D8C9DE!important;
+ --apple-tertiary:#B7A6C4!important;--apple-line:rgba(255,240,243,.2)!important;--apple-fill:rgba(255,240,243,.1)!important;
+ --apple-glass:rgba(36,23,53,.72)!important;--dx-bg:#14101B!important;--dx-paper:rgba(255,240,243,.08)!important;
+ --dx-ink:#FFF0F3!important;--dx-dim:#D8C9DE!important;--dx-text:#FFF0F3!important;--dx-muted:#C9B8D4!important;
+ --dx-border:rgba(255,240,243,.2)!important;--dx-soft:rgba(255,240,243,.09)!important;--dx-frost:rgba(255,240,243,.12)!important;
+ --navy:#241735!important;--navy-2:#2E1D47!important;--navy-ink:#FFF0F3!important;--navy-muted:#D8C9DE!important;--navy-faint:#B7A6C4!important;
+ --au-canvas:#14101B!important;--au-text:#FFF0F3!important;--au-ink:#FFF0F3!important;--au-mute:#C9B8D4!important}
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5),
+html:not(#lg0):not(#lg1):not(#lg2)[data-theme="light"] body:not(#lg3):not(#lg4):not(#lg5),
+html:not(#lg0):not(#lg1):not(#lg2) body.light:not(#lg3):not(#lg4):not(#lg5){
+ background:radial-gradient(900px 560px at 88% -8%,rgba(240,155,176,.42),transparent 62%),radial-gradient(820px 620px at -12% 22%,rgba(123,80,220,.40),transparent 62%),radial-gradient(700px 520px at 55% 112%,rgba(200,109,215,.26),transparent 65%),linear-gradient(160deg,#1D1229 0%,#14101B 46%,#100B18 100%)!important;
+ background-attachment:fixed!important;color:#FFF0F3!important}
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) :is(main,section,.wrap,.hero,.hero-main,.uniHero,#home,#v-home,#launchpad,#projects){
+ background-color:transparent!important;color:#FFF0F3!important}
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) :is(header,nav,.topbar,.navbar,.site-header,.zl-head){
+ background:linear-gradient(120deg,rgba(36,23,53,.82),rgba(36,23,53,.55))!important;color:#FFF0F3!important;
+ border-color:rgba(255,240,243,.22)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) :is(.card,.panel,.data-card,.product,.dest,.searchable,.tile,.box,.item-card,.tool-card,.station,.sheet,.dialog,.featured){
+ background:linear-gradient(145deg,rgba(255,240,243,.14),rgba(255,240,243,.05) 55%,rgba(155,123,255,.10))!important;
+ color:#FFF0F3!important;border-color:rgba(255,240,243,.22)!important;
+ -webkit-backdrop-filter:blur(16px) saturate(1.55);backdrop-filter:blur(16px) saturate(1.55)}
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) :is(h1,h2,h3,h4,h5,h6,strong,b){color:#FFF7F9!important}
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) :is(p,li,td,th,label,summary,figcaption,blockquote,span,small,div){color:#F3E6F2!important}
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) a{color:#FFC2D4!important}
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) :is(input,select,textarea,.search,.searchbox,.search-hero,.auth-field){
+ background:rgba(20,14,32,.62)!important;color:#FFF0F3!important;border-color:rgba(255,240,243,.28)!important}
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) :is(input,textarea)::placeholder{color:#C9B8D4!important;opacity:1!important}
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) :is(button,.btn,.chip,.tab,.pill-btn,.ghostbtn,.icon-btn){
+ background:linear-gradient(145deg,rgba(255,240,243,.16),rgba(255,240,243,.06))!important;color:#FFF0F3!important;border-color:rgba(255,240,243,.22)!important}
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) :is(.brand-mark.on-light,.auth-mark.on-light){display:none!important}
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) :is(.brand-mark.on-dark,.auth-mark.on-dark){display:block!important}
+/* 保留的白底区：chatgpt 发货格式栏/目录按钮、edu 纸张预览，仍白底深字 */
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) :is(.format-box,.tool-mock,.paper),
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) .nav-grid a{background:#fff!important;color:#241735!important}
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) :is(.format-box,.tool-mock,.paper) *,
+html:not(#lg0):not(#lg1):not(#lg2) body:not(#lg3):not(#lg4):not(#lg5) .nav-grid a *{color:#241735!important}
+}
 </style>
 </head>
 <body data-site="word" class="glass unified light">
