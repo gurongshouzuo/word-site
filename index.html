@@ -3472,5 +3472,22 @@ button:not(.on):not(.active):not([aria-selected=true]),.chip:not(.on),label,lege
 button.on,button.active,[aria-selected=true]{color:#ffd60a!important}
 input,select,textarea{color:#1d1d1f!important;background:#fff!important}
 input::placeholder{color:#555!important;opacity:1}
-</style></body>
+</style><script id="sw-auto-update">/* 新版自动更新:查更新+新SW接管后自动刷新一次 */
+if('serviceWorker' in navigator){
+ var hadController=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.addEventListener('controllerchange',function(){
+  if(!hadController)return;
+  if(sessionStorage.getItem('sw-reloaded'))return;
+  sessionStorage.setItem('sw-reloaded','1');location.reload();
+ });
+ navigator.serviceWorker.getRegistration().then(function(r){
+  if(!r)return;
+  function kick(w){if(w)w.postMessage({type:'SKIP_WAITING'});}
+  kick(r.waiting);
+  r.addEventListener('updatefound',function(){var w=r.installing;if(w)w.addEventListener('statechange',function(){if(w.state==='installed')kick(w);});});
+  r.update();
+ }).catch(function(){});
+}
+</script>
+</body>
 </html>
